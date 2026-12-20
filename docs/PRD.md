@@ -41,6 +41,7 @@ Versi pertama berhasil bila pengguna bisa memulai timer dua jam dari preset, mel
 - Waktu internal menentukan batas. Jika sisa sudah nol, permintaan tambah atau batal tidak boleh dilaporkan berhasil. Tampilkan status terbaru segera.
 - Jika perangkat bangun sebelum target, lanjutkan sesuai sisa aktual. Jika bangun tepat pada atau setelah target, tandai Terlewat meski selisih kurang dari 5 detik. Toleransi 5 detik hanya untuk keterlambatan biasa saat sistem terjaga.
 - Contoh keterlambatan biasa selama 3 detik masih boleh menghasilkan satu permintaan. Keterlambatan 6 detik menghasilkan nol permintaan dan status Terlewat.
+- Jika tindakan tersimpan sudah tidak didukung, pulihkan durasi saja. Kosongkan pilihan tindakan dan nonaktifkan Mulai sampai pengguna memilih tindakan yang didukung.
 - Proses yang berakhir, termasuk karena crash atau logout, tidak melanjutkan timer saat dibuka ulang. Tidak ada tindakan susulan.
 
 ## Kebutuhan kualitas

@@ -4,7 +4,18 @@ Catat perubahan yang sudah tersedia dan berdampak pada pengguna atau pengembang.
 
 ## Belum dirilis
 
+### Diperbaiki
+
+- Angka hitung mundur memakai nama aksesibel yang tetap. Enter atau Space pada angka meminta pembacaan waktu terbaru.
+
+- Jika tindakan tersimpan tidak didukung, PowerTimer mempertahankan durasi dan meminta pilihan baru sebelum timer dapat dimulai.
+
 ### Ditambahkan
+
+- Pratinjau simulasi WPF dengan preset, tambah waktu, peringatan, pembatalan dan menu area notifikasi.
+- Preferensi JSON, satu instans per sesi, penanganan interupsi dan pengujian dengan waktu buatan.
+- Pembuatan ZIP simulasi mandiri untuk Windows x64. Validasi manual pada mesin bersih belum selesai.
+- Adapter Windows terpisah untuk kompilasi Release khusus. Tindakan nyata belum diuji.
 - Koordinasikan satu timer, peringatan, pembatalan dan interupsi
 - Validasi durasi dan hitung sisa serta target lintas hari
 - Tambahkan pelaksana simulasi dan label mode di jendela

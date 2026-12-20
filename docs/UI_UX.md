@@ -74,5 +74,6 @@ Gunakan Segoe UI untuk teks dan Consolas atau angka tabular untuk countdown. Uku
 
 - Urutan Tab mengikuti urutan tampilan. Setiap tombol dapat diaktifkan lewat keyboard. Escape di jendela utama tidak membatalkan timer.
 - Beri nama aksesibel untuk setiap kontrol. Pembaca layar mengumumkan pergantian status dan peringatan satu kali. Sediakan pembacaan sisa waktu saat diminta tanpa pengumuman otomatis setiap detik.
+- Saat angka memiliki fokus, Enter atau Space meminta pembacaan sisa waktu terbaru. Nama aksesibel angka tetap sama selama hitung mundur. Menahan tombol tidak mengulang permintaan.
 - Jangan hanya mengandalkan warna untuk membedakan mode atau kegagalan. Hormati mode kontras tinggi Windows. Targetkan kontras 4,5 banding 1 untuk teks biasa.
 - Jalankan [M01 sampai M04](TESTING.md) pada skala layar yang berbeda. Periksa juga teks panjang, tanggal esok hari, dan 24:00:00.

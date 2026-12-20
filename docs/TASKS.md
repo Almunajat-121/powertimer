@@ -19,6 +19,8 @@ Centang tugas sesudah hasilnya dapat diperiksa. Tanda centang menandakan pekerja
 
 ## Tahap 3 · Pengalaman pengguna
 
+Implementasi T06–T12 sedang diverifikasi secara lokal. Lihat [bukti dan pemeriksaan tersisa](CONTEXT.md). Tanda centang menunggu seluruh syarat penerimaan, termasuk dependensi yang relevan.
+
 - [ ] **T06 — Bangun jendela utama.** Setelah T05, hubungkan form, validasi, preset, status aktif, hasil dan peringatan ke ViewModel sesuai [UI_UX](UI_UX.md). Lulus I07 dan M02–M04 untuk jendela.
 - [ ] **T07 — Tray, notifikasi dan instans tunggal.** Setelah T06, implementasikan F03, F07 dan F08 pada tingkat aplikasi. Lulus I02, I03, I05, I08 serta M01. Pastikan aplikasi dapat ditutup bersih.
 - [ ] **T08 — Preferensi dan pemulihan.** Setelah T06, simpan preferensi lokal sesuai F11. Lulus I04 dan M05. Periksa bahwa mode nyata dan timer aktif tidak disimpan.

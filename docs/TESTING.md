@@ -53,9 +53,20 @@ Gunakan waktu mulai tetap, misalnya 20 Desember 2026 pukul 23.44.22 pada zona UT
 - **M05 · Privasi dan pemulihan.** Pada lingkungan uji offline, mulai timer, batalkan dan keluar. Periksa JSON hanya memiliki kunci yang direncanakan. Buka ulang dan pastikan kondisi Idle.
 - **M06 · Paket.** Ekstrak paket kandidat rilis pada lingkungan Windows x64 yang bersih. Jalankan dalam simulasi, ulangi M01, lalu keluar. Pastikan tidak ada ikon tray atau proses yatim.
 
-Saat menjalankan M02 dengan timer aktif, buka dialog keluar dari tray. Coba Escape dan Tetap berjalan secara terpisah. Periksa akses keyboard setelah dialog tertutup dan pastikan timer tetap sama.
+Pada I04, pulihkan preferensi hibernasi 90 menit memakai pelaksana palsu tanpa dukungan hibernasi. Pastikan durasi tetap 90 menit dan Mulai nonaktif tanpa pilihan tindakan. Pilih Tidur lalu periksa tindakan timer.
+
+Saat menjalankan M02, biarkan fokus pada hitung mundur selama lima detik. Periksa bahwa angka tetap berubah tanpa dibacakan tiap detik. Tekan Enter, tunggu sebentar lalu tekan Space. Masing-masing harus meminta pembacaan sisa terbaru satu kali. Buka dialog keluar dari tray. Coba Escape dan Tetap berjalan secara terpisah. Periksa akses keyboard setelah dialog tertutup dan pastikan timer tetap sama.
 
 Pada M04, jika notifikasi sistem muncul, periksa mode dan target terhadap jendela saat peringatan dimulai. Pastikan teks statis tidak mencantumkan sisa detik. Setelah menambah waktu, pastikan klik notifikasi lama tidak mengubah timer. Catat jika notifikasi diblokir atau sudah ditarik sehingga klik tidak dapat diuji.
+
+## Uji offline pada Windows Sandbox
+
+Jika [Windows Sandbox](https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-configure-using-wsb-file) sudah tersedia di host uji x64, siapkan ZIP sesuai [README](../README.md). Jalankan `.\tools\NewOfflineSandbox.ps1` di akar proyek pada host itu. Skrip membuat konfigurasi lokal dengan jalur absolut serta salinan ZIP. Jalankan lagi setiap kali paket berubah atau pindah host.
+
+1. Buka `artifacts\PowerTimer-Offline.wsb` di host uji. Jaringan dan pengalihan clipboard dinonaktifkan di dalam sandbox. Hanya direktori berisi salinan ZIP yang dipetakan baca-saja.
+2. Pastikan aplikasi muncul dengan label SIMULASI. Jika verifikasi hash, ekstraksi, atau pemeriksaan adapter gagal, catat kegagalan. Jangan menganggap pembuatan konfigurasi sebagai kelulusan M05 atau M06.
+3. Jalankan M01 di dalam sandbox. Setelah batal dan keluar, periksa ikon dan proses PowerTimer sudah hilang. Periksa `C:\PowerTimer\TestResults\PowerTimer\settings.json` untuk M05. Hanya `schemaVersion`, `lastAction`, dan `durationMinutes` yang boleh tersimpan.
+4. Di dalam sandbox yang sama, jalankan `C:\PowerTimer\PowerTimer.exe --simulate --test-profile`. Pastikan formulir menampilkan pilihan awal timer terakhir, tanpa hitung mundur aktif. Keluar dan catat hasil di host sebelum menutup sandbox.
 
 ## Format bukti
 

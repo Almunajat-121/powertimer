@@ -93,6 +93,12 @@ Build Release saja tidak mengaktifkan tindakan nyata. Jangan simpan izin mode ny
 
 Untuk T10, tinjau [ExitWindowsEx](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-exitwindowsex) dan [SetSuspendState](https://learn.microsoft.com/en-us/windows/win32/api/powrprof/nf-powrprof-setsuspendstate). Periksa hak akses, parameter, dukungan perangkat, dan kode kegagalan. Hindari flag paksa dan peningkatan hak otomatis. Bedakan keadaan perangkat yang tidak mendukung dari akses yang ditolak.
 
+## Integrasi yang tersedia
+
+Sumber waktu memakai [QueryInterruptTime](https://learn.microsoft.com/en-us/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryinterrupttime) melalui API set Windows dan [LastWakeTime](https://learn.microsoft.com/en-us/windows/win32/api/powerbase/nf-powerbase-callntpowerinformation) dalam satuan 100 ns. PowerMonitor meneruskan suspend dan resume ke dispatcher. Jika waktu bangun tidak tersedia dan kedua event datang sesudah evaluasi, deteksi interupsi belum terjamin. Perilaku tidur fisik belum diverifikasi.
+
+Proyek adapter dibangun melalui referensi kondisional aplikasi sesuai [D09](DECISIONS.md). Adapter memeriksa kapabilitas saat pemilihan serta eksekusi. Windows dapat menolak permintaan jika hak proses tidak mencukupi. Aplikasi tidak mengaktifkan hak tersebut. Pengujian otomatis hanya memakai pelaksana simulasi atau palsu.
+
 ## Penyimpanan lokal
 
 Lokasi yang diusulkan adalah `%LocalAppData%\PowerTimer\settings.json`. Contoh data awal berikut menunjukkan seluruh data yang diperlukan.

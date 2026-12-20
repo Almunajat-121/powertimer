@@ -1,0 +1,93 @@
+using System.Windows;
+using System.Windows.Automation.Peers;
+using System.Windows.Controls;
+using System.Windows.Media;
+using PowerTimer.Core;
+using PowerTimer.Services;
+using PowerTimer.ViewModels;
+
+namespace PowerTimer.Tests;
+
+public class WindowLayoutTests
+{
+    [Theory]
+    [InlineData(1.0)]
+    [InlineData(1.25)]
+    [InlineData(1.5)]
+    [InlineData(2.0)]
+    public async Task CompactAndNormalLayoutsKeepTimerAndCancellationVisible(double scale)
+    {
+        var completion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var thread = new Thread(() =>
+        {
+            try
+            {
+                var clock = new SystemTimeSource();
+                var simulation = new SimulationExecutor();
+                var timer = new TimerCoordinator(clock, simulation);
+                var view = new MainViewModel(timer, clock, simulation);
+                var window = new MainWindow { DataContext = view };
+
+                foreach (int width in new[] { 440, 340 })
+                {
+                    view.Hours = "24";
+                    view.Minutes = "00";
+                    var content = (FrameworkElement)window.Content;
+                    content.Measure(new Size(width, 560));
+                    content.Arrange(new Rect(0, 0, width, 560));
+                    content.UpdateLayout();
+                    VisualTreeHelper.SetRootDpi(content, new DpiScale(scale, scale));
+                    content.UpdateLayout();
+                    var actions = Assert.IsType<ListBox>(window.FindName("Actions"));
+                    var action = Assert.Single(Children(actions).OfType<TextBlock>(),
+                        t => t.Text == "Matikan komputer" && t.ActualWidth > 0);
+                    Assert.Equal(TextWrapping.Wrap, action.TextWrapping);
+                    view.StartCommand.Execute(null);
+                    content.Measure(new Size(width, 560));
+                    content.Arrange(new Rect(0, 0, width, 560));
+                    content.UpdateLayout();
+                    var controls = Children(content).ToList();
+                    var remaining = Assert.Single(controls.OfType<TextBlock>(),
+                        t => t.Name == "Remaining");
+                    Assert.Equal("24:00:00", remaining.Text);
+                    var peer = new TextBlockAutomationPeer(remaining);
+                    var name = peer.GetName();
+                    Assert.Contains("Enter", name);
+                    Assert.Contains("Space", name);
+                    remaining.SetCurrentValue(TextBlock.TextProperty, "23:59:59");
+                    Assert.Equal(name, peer.GetName());
+                    Assert.Equal(scale, VisualTreeHelper.GetDpi(remaining).DpiScaleX);
+                    Assert.True(remaining.ActualWidth > 0);
+                    var right = remaining.TranslatePoint(new Point(remaining.ActualWidth, 0), content);
+                    Assert.InRange(right.X, 1, width);
+                    var cancel = Assert.Single(controls.OfType<Button>(),
+                        b => b.Name == "Cancel");
+                    Assert.True(cancel.ActualHeight >= 40);
+                    Assert.True(cancel.Focusable);
+                    Assert.True(cancel.TranslatePoint(new Point(0, cancel.ActualHeight), content).Y <= 560);
+                    view.CancelCommand.Execute(null);
+                    view.ResetCommand.Execute(null);
+                }
+                window.Close();
+                completion.SetResult();
+            }
+            catch (Exception error)
+            {
+                completion.SetException(error);
+            }
+        }) { IsBackground = true };
+        thread.SetApartmentState(ApartmentState.STA);
+        thread.Start();
+        await completion.Task.WaitAsync(TimeSpan.FromSeconds(15));
+    }
+
+    private static IEnumerable<DependencyObject> Children(DependencyObject parent)
+    {
+        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+        {
+            var child = VisualTreeHelper.GetChild(parent, i);
+            yield return child;
+            foreach (var item in Children(child)) yield return item;
+        }
+    }
+}

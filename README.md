@@ -4,7 +4,17 @@
 
 PowerTimer dirancang sebagai aplikasi desktop Windows berbahasa Indonesia. Pengguna dapat membuat satu timer untuk mematikan komputer, memulai ulang, tidur, atau hibernasi. Jendela bisa disembunyikan ke area notifikasi Windows selama timer berjalan.
 
-> **Status proyek** — Fondasi WPF, Core dan dua proyek uji tersedia. Lihat [status fitur](docs/TASKS.md) sebelum mencoba alur berikut.
+> **Pratinjau Windows x64** — Paket lokal hanya menjalankan simulasi. Pemeriksaan pembaca layar, tampilan, penggunaan offline dan Windows bersih masih terbuka. Lihat [bukti pengujian](docs/CONTEXT.md).
+
+## Mencoba paket simulasi
+
+1. Ekstrak seluruh isi `PowerTimer-Simulasi-win-x64.zip` ke folder yang dapat ditulis. Paket menyertakan runtime .NET.
+2. Buka `PowerTimer.exe` dan pastikan label **SIMULASI** terlihat. Pilih tindakan dan durasi. Preset hanya mengisi formulir.
+3. Tekan tombol Simulasikan. Klik X untuk menyembunyikan jendela saat timer aktif. Buka kembali lewat ikon area notifikasi atau jalankan aplikasi sekali lagi.
+4. Saat angka memiliki fokus, tekan Enter atau Space untuk meminta pembaca layar menyebutkan sisa waktu.
+5. Tambah waktu atau batalkan sebelum tenggat. Untuk berhenti saat timer aktif, pilih **Keluar** di menu ikon lalu **Batalkan timer dan keluar**.
+
+Pilihan tindakan dan durasi terakhir disimpan di `%LocalAppData%\PowerTimer\settings.json` setelah timer dimulai. Saat pengujian dari folder ekstraksi, jalankan `.\PowerTimer.exe --simulate --test-profile` untuk menyimpan preferensi terpisah di `TestResults\PowerTimer\settings.json` di samping aplikasi. Tidak ada timer yang dilanjutkan setelah proses berhenti.
 
 ## Contoh penggunaan yang dituju
 
@@ -30,16 +40,18 @@ dotnet new list wpf
 dotnet new list xunit
 ```
 
-Setelah T02 membuat solusi dan T03 menyiapkan simulasi, gunakan perintah berikut dari akar proyek.
+Jalankan dari akar proyek di sesi PowerShell yang sama.
 
 ```powershell
 dotnet restore .\PowerTimer.sln
-dotnet build .\PowerTimer.sln -c Debug --no-restore
-dotnet test .\PowerTimer.sln -c Debug --no-build
-dotnet run --project .\src\PowerTimer\PowerTimer.csproj -c Debug -- --simulate
+dotnet build .\PowerTimer.sln -m:1 -c Debug --no-restore
+dotnet test .\PowerTimer.sln -m:1 -c Debug --no-build
+dotnet run --project .\src\PowerTimer\PowerTimer.csproj -c Debug -- --simulate --test-profile
 ```
 
 Pastikan label **SIMULASI** terlihat sebelum mencoba timer. Jika label hilang, tutup aplikasi dan periksa konfigurasi. Lihat [panduan pengujian](docs/TESTING.md) untuk langkah berikutnya.
+
+Ulangi build dan pengujian dengan `-c Release` untuk memeriksa konfigurasi distribusi standar. Jalankan `.\tools\PublishSimulation.ps1` untuk membuat ZIP lokal di `artifacts` dan mencetak SHA256. Skrip hanya membuat berkas lokal. Konfigurasi standar dan paket ZIP tidak menyertakan adapter daya.
 
 ## Peta dokumentasi
 

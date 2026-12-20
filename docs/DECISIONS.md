@@ -50,6 +50,12 @@ Dua jadwal daya bersamaan membuat pembatalan ambigu. Jendela dan tray berbagi sa
 
 Prioritaskan alur durasi, peringatan, penambahan, pembatalan, dan tray. Batas satu menit sampai 24 jam menjaga formulir sederhana. Tema gelap dan paket portable menjadi titik awal. Jadwal jam tertentu, riwayat, tema terang, serta installer menunggu evaluasi versi pertama.
 
+## D09 · Pisahkan kompilasi adapter dari paket simulasi
+
+**Status** — Diterapkan untuk pengembangan, memperjelas D05.
+
+Debug, Release standar dan ZIP lokal memakai simulasi. Referensi adapter memerlukan Release khusus dengan properti build `EnableWindowsPower`. Proyek uji menolak properti aktif. Dalam kompilasi khusus, pemilihan tindakan nyata tetap memerlukan argumen tunggal yang sesuai dan konfirmasi sesi. Setiap kombinasi dengan `--simulate` selalu memilih simulasi. Lihat [arsitektur](ARCHITECTURE.md).
+
 ## Cara mencatat perubahan
 
 Gunakan ID berikutnya, judul, status, persoalan yang dihadapi, pilihan yang diambil, dampak dan kondisi peninjauan ulang. Hubungkan perubahan ke [persyaratan](PRD.md), [arsitektur](ARCHITECTURE.md), dan [tugas](TASKS.md) yang terdampak.

@@ -22,4 +22,7 @@
     <ProjectReference Include="..\..\src\PowerTimer\PowerTimer.csproj" />
   </ItemGroup>
 
+  <Target Name="RejectRealPowerBuild" BeforeTargets="PrepareForBuild" Condition="'$(EnableWindowsPower)' == 'true'">
+    <Error Text="Pengujian hanya boleh menggunakan simulasi." />
+  </Target>
 </Project>
