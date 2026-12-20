@@ -65,6 +65,14 @@ public class WindowLayoutTests
                     Assert.True(cancel.ActualHeight >= 40);
                     Assert.True(cancel.Focusable);
                     Assert.True(cancel.TranslatePoint(new Point(0, cancel.ActualHeight), content).Y <= 560);
+                    var add = Assert.IsType<Button>(window.FindName("Add5"));
+                    var original = add.BorderBrush;
+                    window.ApplyContrast(true);
+                    content.UpdateLayout();
+                    Assert.Equal(SystemColors.WindowTextBrush, add.BorderBrush);
+                    Assert.NotEqual(add.Background, add.BorderBrush);
+                    window.ApplyContrast(SystemParameters.HighContrast);
+                    Assert.Equal(original, add.BorderBrush);
                     view.CancelCommand.Execute(null);
                     view.ResetCommand.Execute(null);
                 }

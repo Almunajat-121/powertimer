@@ -6,6 +6,8 @@ Catat perubahan yang sudah tersedia dan berdampak pada pengguna atau pengembang.
 
 ### Diperbaiki
 
+- Garis batas tombol sekunder dan pilihan tindakan tetap terlihat saat warna panel sama dengan latar dalam mode kontras tinggi.
+
 - Angka hitung mundur memakai nama aksesibel yang tetap. Enter atau Space pada angka meminta pembacaan waktu terbaru.
 
 - Jika tindakan tersimpan tidak didukung, PowerTimer mempertahankan durasi dan meminta pilihan baru sebelum timer dapat dimulai.

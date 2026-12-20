@@ -18,7 +18,7 @@ public partial class MainWindow : Window
         InitializeComponent();
         MaxHeight = SystemParameters.WorkArea.Height;
         SizeChanged += (_, _) => Layout.Margin = ActualHeight < 360 ? new Thickness(16, 6, 16, 6) : new Thickness(24);
-        ApplyContrast();
+        ApplyContrast(SystemParameters.HighContrast);
         SystemParameters.StaticPropertyChanged += SystemChanged;
         DataContextChanged += (_, e) =>
         {
@@ -85,17 +85,17 @@ public partial class MainWindow : Window
 
     private void SystemChanged(object? sender, PropertyChangedEventArgs args)
     {
-        if (args.PropertyName == nameof(SystemParameters.HighContrast)) ApplyContrast();
+        if (args.PropertyName == nameof(SystemParameters.HighContrast)) ApplyContrast(SystemParameters.HighContrast);
     }
 
-    private void ApplyContrast()
+    internal void ApplyContrast(bool highContrast)
     {
-        if (!SystemParameters.HighContrast)
+        if (!highContrast)
         {
             foreach (var pair in _palette) Resources[pair.Key] = pair.Value;
             return;
         }
-        foreach (var key in new[] { "CanvasBrush", "Panel", "Ink", "Muted", "Accent", "OnAccent", "Warning", "Error", "Focus" })
+        foreach (var key in new[] { "CanvasBrush", "Panel", "ControlBorder", "Ink", "Muted", "Accent", "OnAccent", "Warning", "Error", "Focus" })
         {
             _palette.TryAdd(key, Resources[key]);
             Resources[key] = key switch
