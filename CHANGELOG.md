@@ -1,0 +1,13 @@
+# Riwayat perubahan PowerTimer
+
+Catat perubahan yang sudah tersedia dan berdampak pada pengguna atau pengembang. Gunakan urutan terbaru terlebih dahulu. Saat membuat rilis, pindahkan isi bagian belum dirilis ke judul versi dan tanggal rilis yang sebenarnya.
+
+## Belum dirilis
+
+### Ditambahkan
+
+- Paket dokumentasi awal untuk mengembangkan PowerTimer menggunakan Codex.
+- Spesifikasi timer, rancangan antarmuka, pemisahan simulasi dari tindakan daya, serta skenario pengujian dengan waktu terkendali.
+- [Daftar tugas](docs/TASKS.md) dan [catatan sesi](docs/CONTEXT.md) untuk melanjutkan pekerjaan di workspace baru.
+
+Belum ada rilis aplikasi. Rencana fitur tersedia di [PRD](docs/PRD.md).
