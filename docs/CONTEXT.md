@@ -1,7 +1,7 @@
 # Konteks sesi PowerTimer
 
-**Tahap terakhir** — T04.
-**Tugas berikutnya** — T05.
+**Tahap terakhir** — T05.
+**Tugas berikutnya** — T06.
 
 ## Bukti dan batas verifikasi
 
@@ -11,3 +11,4 @@
 - **T02** Restore berhasil. Build Debug tanpa peringatan. Dua proyek xUnit ditemukan, 2/2 uji arsitektur lulus.
 - **T03** Debug 7/7 lulus termasuk I01. UI Automation menemukan SIMULASI di jendela Debug --simulate, proses keluar dengan bersih.
 - **T04** Debug 25/25 lulus, termasuk U01–U03, U10, U12, U15 untuk perhitungan waktu.
+- **T05** Debug 47/47 lulus termasuk U01–U15 dengan waktu dan pelaksana palsu. Belum menguji event Windows pada perangkat.
