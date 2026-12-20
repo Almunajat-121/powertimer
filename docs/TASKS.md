@@ -14,7 +14,7 @@ Centang tugas sesudah hasilnya dapat diperiksa. Tanda centang menandakan pekerja
 
 ## Tahap 2 · Mesin timer
 
-- [ ] **T04 — Durasi dan waktu.** Setelah T03, implementasikan F02, F04 dan F05 di Core. Sediakan jam buatan serta hitungan target lintas hari. Lulus U01–U03, U10, U12, U15 untuk perhitungan waktu.
+- [x] **T04 — Durasi dan waktu.** Setelah T03, implementasikan F02, F04 dan F05 di Core. Sediakan jam buatan serta hitungan target lintas hari. Lulus U01–U03, U10, U12, U15 untuk perhitungan waktu.
 - [ ] **T05 — Status dan batas eksekusi.** Setelah T04, implementasikan koordinator, fase peringatan, pembatalan, perlindungan eksekusi ganda, hasil pelaksana dan interupsi. Gunakan event buatan untuk suspend dan resume. Lulus U01–U15 menggunakan fake.
 
 ## Tahap 3 · Pengalaman pengguna
