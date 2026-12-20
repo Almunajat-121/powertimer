@@ -1,7 +1,7 @@
 # Konteks sesi PowerTimer
 
-**Tahap terakhir** — T02.
-**Tugas berikutnya** — T03.
+**Tahap terakhir** — T03.
+**Tugas berikutnya** — T04.
 
 ## Bukti dan batas verifikasi
 
@@ -9,3 +9,4 @@
 - Skill eksternal token-efficiency dan deslop dipasang lokal. Auditor UI khusus PowerTimer tersedia di proyek. Ketiganya lulus validasi struktur. Penghematan token belum diukur.
 - **T01** Git 2.54.0.windows.1, tulis workspace berhasil. SDK 10.0.405 x64 lokal terverifikasi SHA512, dotnet new list menemukan wpf dan xunit. Gunakan tools/UseProjectSdk.ps1. SDK awalnya tidak ada di PATH.
 - **T02** Restore berhasil. Build Debug tanpa peringatan. Dua proyek xUnit ditemukan, 2/2 uji arsitektur lulus.
+- **T03** Debug 7/7 lulus termasuk I01. UI Automation menemukan SIMULASI di jendela Debug --simulate, proses keluar dengan bersih.

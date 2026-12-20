@@ -1,12 +1,11 @@
 <Window x:Class="PowerTimer.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:PowerTimer"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-
-    </Grid>
+        Title="PowerTimer" Width="440" Height="220" Background="#10151D"
+        Foreground="#F5F7FA" WindowStartupLocation="CenterScreen">
+    <StackPanel Margin="24" VerticalAlignment="Center">
+        <TextBlock Text="PowerTimer" FontSize="20" />
+        <TextBlock Text="SIMULASI" Foreground="#75DCC8" FontWeight="SemiBold" Margin="0,12,0,4" />
+        <TextBlock Text="Tidak ada perubahan daya pada komputer." TextWrapping="Wrap" />
+    </StackPanel>
 </Window>

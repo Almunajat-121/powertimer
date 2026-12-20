@@ -5,6 +5,7 @@ Catat perubahan yang sudah tersedia dan berdampak pada pengguna atau pengembang.
 ## Belum dirilis
 
 ### Ditambahkan
+- Tambahkan pelaksana simulasi dan label mode di jendela
 - Buat solusi WPF, Core dan dua proyek pengujian
 - Siapkan lingkungan SDK lokal dan pedoman mutu PowerTimer
 
