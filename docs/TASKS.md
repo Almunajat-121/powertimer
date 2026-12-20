@@ -9,7 +9,7 @@ Centang tugas sesudah hasilnya dapat diperiksa. Tanda centang menandakan pekerja
 
 ## Tahap 1 · Fondasi yang aman
 
-- [ ] **T02 — Buat solusi dan proyek.** Setelah T01, buat PowerTimer.sln, pustaka Core, aplikasi WPF dan dua proyek uji sesuai [arsitektur](ARCHITECTURE.md). Gunakan target framework yang direncanakan, aktifkan nullable dan tambahkan .gitignore untuk bin, obj, hasil uji serta pengaturan IDE lokal. Lulus jika restore dan build Debug berhasil dan kedua proyek uji ditemukan.
+- [x] **T02 — Buat solusi dan proyek.** Setelah T01, buat PowerTimer.sln, pustaka Core, aplikasi WPF dan dua proyek uji sesuai [arsitektur](ARCHITECTURE.md). Gunakan target framework yang direncanakan, aktifkan nullable dan tambahkan .gitignore untuk bin, obj, hasil uji serta pengaturan IDE lokal. Lulus jika restore dan build Debug berhasil dan kedua proyek uji ditemukan.
 - [ ] **T03 — Siapkan mode simulasi.** Setelah T02, buat kontrak tindakan, pelaksana palsu, pemilihan mode, dan jendela minimal dengan label SIMULASI. Buktikan I01 untuk jalur yang tersedia. Kode aksi Windows nyata belum diperlukan.
 
 ## Tahap 2 · Mesin timer

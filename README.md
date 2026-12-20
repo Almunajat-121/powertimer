@@ -4,7 +4,7 @@
 
 PowerTimer dirancang sebagai aplikasi desktop Windows berbahasa Indonesia. Pengguna dapat membuat satu timer untuk mematikan komputer, memulai ulang, tidur, atau hibernasi. Jendela bisa disembunyikan ke area notifikasi Windows selama timer berjalan.
 
-> **Status proyek** — Tahap perencanaan. Paket ini berisi dokumentasi untuk memulai pengembangan. Belum ada aplikasi, berkas solusi, atau pengujian yang dapat dijalankan.
+> **Status proyek** — Fondasi WPF, Core dan dua proyek uji tersedia. Lihat [status fitur](docs/TASKS.md) sebelum mencoba alur berikut.
 
 ## Contoh penggunaan yang dituju
 
@@ -29,8 +29,6 @@ dotnet --list-sdks
 dotnet new list wpf
 dotnet new list xunit
 ```
-
-Pada T02, jika belum ada solusi, gunakan `dotnet new sln -n PowerTimer --format sln` agar nama solusi cocok dengan perintah di bawah. Lihat [referensi template .NET](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-new-sdk-templates#sln).
 
 Setelah T02 membuat solusi dan T03 menyiapkan simulasi, gunakan perintah berikut dari akar proyek.
 
