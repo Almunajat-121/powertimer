@@ -5,6 +5,7 @@ Catat perubahan yang sudah tersedia dan berdampak pada pengguna atau pengembang.
 ## Belum dirilis
 
 ### Ditambahkan
+- Siapkan lingkungan SDK lokal dan pedoman mutu PowerTimer
 
 - Paket dokumentasi awal untuk mengembangkan PowerTimer menggunakan Codex.
 - Spesifikasi timer, rancangan antarmuka, pemisahan simulasi dari tindakan daya, serta skenario pengujian dengan waktu terkendali.

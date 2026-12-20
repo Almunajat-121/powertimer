@@ -1,0 +1,14 @@
+# Skill pihak ketiga dipasang lokal sesuai versi di AGENTS.md.
+/.agents/skills/token-efficiency/
+/.agents/skills/deslop/
+/.tools/
+/artifacts/
+**/bin/
+**/obj/
+**/TestResults/
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+settings.json

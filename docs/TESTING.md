@@ -53,6 +53,10 @@ Gunakan waktu mulai tetap, misalnya 20 Desember 2026 pukul 23.44.22 pada zona UT
 - **M05 · Privasi dan pemulihan.** Pada lingkungan uji offline, mulai timer, batalkan dan keluar. Periksa JSON hanya memiliki kunci yang direncanakan. Buka ulang dan pastikan kondisi Idle.
 - **M06 · Paket.** Ekstrak paket kandidat rilis pada lingkungan Windows x64 yang bersih. Jalankan dalam simulasi, ulangi M01, lalu keluar. Pastikan tidak ada ikon tray atau proses yatim.
 
+Saat menjalankan M02 dengan timer aktif, buka dialog keluar dari tray. Coba Escape dan Tetap berjalan secara terpisah. Periksa akses keyboard setelah dialog tertutup dan pastikan timer tetap sama.
+
+Pada M04, jika notifikasi sistem muncul, periksa mode dan target terhadap jendela saat peringatan dimulai. Pastikan teks statis tidak mencantumkan sisa detik. Setelah menambah waktu, pastikan klik notifikasi lama tidak mengubah timer. Catat jika notifikasi diblokir atau sudah ditarik sehingga klik tidak dapat diuji.
+
 ## Format bukti
 
 Gunakan satu baris per kelompok pengujian dalam catatan sesi. Contoh format berikut belum berisi hasil aktual.

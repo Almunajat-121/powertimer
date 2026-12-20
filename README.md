@@ -14,19 +14,16 @@ PowerTimer hanya mengelola timer yang dibuat di aplikasi ini. Timer yang sudah d
 
 ## Mulai di Codex
 
-1. Ekstrak arsip ke folder induk, misalnya `D:\Projects`. Buka folder `PowerTimer` yang langsung memuat `AGENTS.md` dan `docs`.
-2. Baca [petunjuk kerja](AGENTS.md), [kondisi proyek](docs/CONTEXT.md), dan [daftar tugas](docs/TASKS.md).
-3. Gunakan instruksi awal berikut di Codex.
-
-> Baca AGENTS.md, docs/CONTEXT.md dan docs/TASKS.md. Kerjakan T01 sampai T03 sesuai dependensi. Cek dulu isi folder dan SDK. Jika prasyarat belum ada, beri tahu saya kendala spesifiknya. Gunakan simulasi saja. Jalankan pengujian yang tersedia, catat hasilnya, lalu perbarui status tugas dan konteks.
+Buka akar repositori yang memuat [petunjuk kerja](AGENTS.md). Periksa [kondisi proyek](docs/CONTEXT.md) dan [daftar tugas](docs/TASKS.md) untuk menentukan langkah berikutnya.
 
 ## Lingkungan pengembangan
 
 Rancangan awal menggunakan C#, .NET 10, WPF, MVVM, dan xUnit. Target awal adalah desktop Windows x64. Preferensi pengguna disimpan sebagai JSON lokal. Aplikasi dirancang untuk bekerja tanpa internet. Proses pemulihan paket pengembangan dapat membutuhkan koneksi.
 
-Pemeriksaan awal dari PowerShell di akar proyek dapat dilakukan sebelum ada kode.
+Gunakan SDK .NET 10 di PATH atau ekstrak arsip SDK Windows x64 ke `.tools\dotnet` di akar proyek. Di PowerShell, baris pertama berikut memilih SDK lokal jika tersedia dan membatasi perubahan lingkungan ke sesi ini.
 
 ```powershell
+. .\tools\UseProjectSdk.ps1
 git --version
 dotnet --list-sdks
 dotnet new list wpf

@@ -9,6 +9,14 @@ Berlaku di seluruh folder proyek. Gunakan bahasa Indonesia untuk penjelasan, dok
 3. Baca hanya bagian terkait dari [PRD](docs/PRD.md), [arsitektur](docs/ARCHITECTURE.md), [desain](docs/UI_UX.md), [keputusan](docs/DECISIONS.md), dan [pengujian](docs/TESTING.md). Untuk pertanyaan atau perubahan dokumentasi, tidak perlu membuat proyek C#.
 4. Nyatakan hasil yang akan diperiksa. Saat dokumentasi berbeda dari kode, periksa bukti dan jelaskan perbedaannya. Jangan menandai rencana sebagai fitur yang sudah bekerja.
 
+## Efisiensi dan mutu
+
+Muat skill sesuai kebutuhan. Jika skill eksternal belum terpasang, ikuti aturan ringkas berikut.
+
+- [token-efficiency](https://github.com/prangishviliAbe/agent-skills/tree/72580c2903bd8e9c769a398cb3c12c00353cc91d/token-efficiency) untuk sesi panjang. Cari bagian terkait, batasi keluaran log dan hindari membaca ulang materi yang sama. Pertahankan bukti, kegagalan dan batas verifikasi.
+- [deslop](https://github.com/cursor/plugins/tree/6e5454d3122958dd6a90e7299668a37cf2440ec3/cursor-team-kit/skills/deslop) saat meninjau perubahan kode. Periksa juga perubahan lokal terhadap HEAD saat bekerja di main. Singkirkan duplikasi, komentar kosong dan abstraksi tanpa kebutuhan. Pertahankan validasi, perlindungan daya dan pengujian.
+- [powertimer-ui-audit](.agents/skills/powertimer-ui-audit/SKILL.md) saat meninjau UI. Periksa alur yang terdampak dalam simulasi dan bedakan tinjauan spesifikasi dari bukti penggunaan.
+
 ## Batas tindakan daya
 
 - Selama pengembangan dan demonstrasi, pilih pelaksana simulasi. Debug dan pengujian otomatis tidak boleh memuat pelaksana daya nyata. Argumen `--simulate` selalu mengalahkan konfigurasi lain.

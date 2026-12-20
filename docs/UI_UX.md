@@ -52,6 +52,8 @@ Hindari grafik bergerak atau animasi per detik. Sisa waktu menjadi elemen paling
 - Saat aktif dan tray tersedia, X menyembunyikan jendela. Beri petunjuk pada pemakaian pertama. Saat siap atau terminal, X keluar. Saat Executing, tunggu hasil sebelum keluar.
 - Jika tray tidak tersedia saat aktif, X membuka dialog yang sama dengan Keluar. Judul “Keluar dan batalkan timer?” dengan tombol **Tetap berjalan** sebagai pilihan aman dan **Batalkan timer dan keluar** sebagai tindakan eksplisit. Escape mempertahankan timer.
 - Jika notifikasi sistem diblokir, peringatan di jendela tetap muncul. Klik notifikasi hanya membuka aplikasi. Abaikan notifikasi lama.
+- Gunakan hitung mundur detik di jendela. Untuk notifikasi statis, sebutkan mode dan target tetap, misalnya “Simulasi mati dijadwalkan pukul 01.44.22”. Hindari angka sisa detik yang akan usang.
+- Setelah dialog keluar ditutup dengan Escape atau Tetap berjalan, kembalikan fokus ke pemicu bila tersedia. Jika menu tray sudah tertutup, pertahankan akses keyboard melalui ikon tray tanpa membuka jendela secara paksa.
 
 ## Gaya visual awal
 

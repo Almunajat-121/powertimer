@@ -5,7 +5,7 @@ Centang tugas sesudah hasilnya dapat diperiksa. Tanda centang menandakan pekerja
 ## Tahap 0 · Persiapan
 
 - [x] **T00 — Susun dokumentasi awal.** Sepuluh dokumen saling terhubung dan dapat digunakan dari akar proyek. Tidak mencakup pembuatan aplikasi.
-- [ ] **T01 — Verifikasi workspace dan alat.** Buka folder yang langsung memuat AGENTS.md. Periksa berkas yang ada, status Git, izin tulis, SDK .NET 10, serta template WPF dan xUnit. Catat versi dan hambatan. Jika SDK tidak tersedia, jangan menyatakan lingkungan siap.
+- [x] **T01 — Verifikasi workspace dan alat.** Buka folder yang langsung memuat AGENTS.md. Periksa berkas yang ada, status Git, izin tulis, SDK .NET 10, serta template WPF dan xUnit. Catat versi dan hambatan. Jika SDK tidak tersedia, jangan menyatakan lingkungan siap.
 
 ## Tahap 1 · Fondasi yang aman
 
