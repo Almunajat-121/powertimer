@@ -6,6 +6,8 @@ Catat perubahan yang sudah tersedia dan berdampak pada pengguna atau pengembang.
 
 ### Diperbaiki
 
+- Simbol daya memenuhi lebih banyak ruang pada ikon PowerTimer agar terbaca di desktop dan tray. Latar gelap dihilangkan.
+
 - Mode aksi nyata memakai hak daya yang tersedia pada token proses saat meminta tindakan ke Windows. Penolakan izin tetap ditampilkan jika hak itu tidak tersedia.
 
 - Angka hitung mundur kini memiliki bingkai fokus yang mengikuti warna tema saat menerima fokus keyboard.

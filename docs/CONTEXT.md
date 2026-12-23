@@ -53,3 +53,5 @@ Setelah VM dinyalakan kembali, log System Windows mencatat Event ID 1074 pada wa
 ## Ikon PowerTimer
 
 Gambar dari pengguna dikemas menjadi satu ICO untuk berkas aplikasi, jendela utama dan tray. Debug dan Release standar masing-masing lulus 79 tes, dan build Release dengan adapter berhasil. Paket simulasi baru memiliki SHA-256 `48253FCF79A7C739B44EBCA8976374E61F5195E6D68A0393D78C40AA6EFCC96C`. Hash cocok setelah dipindahkan ke VM offline. Jendela, taskbar dan tray menampilkan ikon baru saat aplikasi berada dalam mode SIMULASI.
+
+Revisi ikon mengisolasi simbol daya dengan latar transparan. Pada bingkai 32 piksel, lebar bagian toska bertambah dari 12 menjadi 26 piksel. Ikon pada EXE paket simulasi terverifikasi transparan. Build Release dengan adapter berhasil dan tes standar lulus 79 dari 79 pada masing-masing Debug dan Release. SHA-256 paket simulasi lokal terbaru adalah `F5DE95B9AC96FC758D3442A6963ED179FE80E13C4C06D53D7C677FCBE0DE8977`.
