@@ -217,10 +217,21 @@
                 <StackPanel Visibility="{Binding IsActive, Converter={StaticResource Visible}}">
                     <TextBlock Text="{Binding ActionLabel}" Style="{StaticResource Title}"/>
                     <Viewbox StretchDirection="DownOnly" Margin="0,16,0,0">
-                        <TextBlock x:Name="Remaining" KeyboardNavigation.TabIndex="1" Text="{Binding Remaining}" FontFamily="Consolas" FontSize="56"
-                                   Focusable="True" KeyboardNavigation.IsTabStop="True"
-                                   KeyDown="ReadRemaining"
-                                   AutomationProperties.Name="Sisa waktu. Tekan Enter atau Space untuk mendengar sisa waktu."/>
+                        <Border BorderThickness="2" CornerRadius="5" Padding="4,0">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Style.Triggers>
+                                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                            <Setter Property="BorderBrush" Value="{DynamicResource Focus}"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <TextBlock x:Name="Remaining" KeyboardNavigation.TabIndex="1" Text="{Binding Remaining}" FontFamily="Consolas" FontSize="56"
+                                       Focusable="True" KeyboardNavigation.IsTabStop="True" FocusVisualStyle="{x:Null}"
+                                       KeyDown="ReadRemaining"
+                                       AutomationProperties.Name="Sisa waktu. Tekan Enter atau Space untuk mendengar sisa waktu."/>
+                        </Border>
                     </Viewbox>
                     <TextBlock Text="{Binding Target}" TextAlignment="Center" Margin="0,0,0,24"/>
                     <TextBlock Text="Tambah waktu" Margin="0,0,0,8"/>

@@ -1,7 +1,7 @@
 # Konteks sesi PowerTimer
 
 **Tahap terakhir yang diterima** — T05 di main (`521e253`).
-**Tugas berikutnya** — Lengkapi pemeriksaan manual T06. Implementasi lanjutan tersimpan di cabang develop sejak 7f71dbc. Paket simulasi tersedia lokal. Tugas yang masih menunggu penerimaan atau dependensinya tetap terbuka.
+**Tugas berikutnya** — Lengkapi pemeriksaan tampilan langsung pada skala Windows 150% dan 200% serta verifikasi audio Narrator di VM bila pengujian lengkap dilanjutkan. Pengujian terakhir difokuskan pada fungsi empat tindakan dalam simulasi.
 
 ## Bukti dan batas verifikasi
 
@@ -24,6 +24,20 @@
 - **M05 / Q03** Profil terisolasi berisi tiga kunci yang ditentukan. Peluncuran ulang memulihkan 24 jam dalam kondisi siap. Pemulihan JSON rusak, versi baru dan kegagalan tulis lulus uji. Uji regresi membuktikan tindakan tersimpan yang tidak tersedia tidak lagi diganti otomatis. Restore dari cache lokal dengan sumber kosong, build serta pengujian Debug dan Release berhasil tanpa sumber NuGet daring. Belum diverifikasi pada host offline.
 - **T12 / M06** ZIP sebelum perbaikan aksesibilitas telah diekstrak dan dijalankan di host pengembangan. Pemeriksaan keyboard, instans tunggal, pemulihan dan keluar lulus. M01 diulang memakai DLL yang cocok dengan SHA256 hasil ekstraksi. Uji suara M02 menggunakan jendela WPF terisolasi sebelum koreksi garis batas. ZIP terakhir diekstrak dan DLL diperiksa melalui render kontras. Windows x64 bersih belum tersedia. Belum ada publikasi.
 
-ZIP lokal `artifacts/PowerTimer-Simulasi-win-x64.zip` memiliki SHA256 `5F3427DA6D7105E6EB53FFA1FD78E7E177BE2DC66C42BB12879B715F80D3FD16`. Ikuti [README](../README.md) untuk mereproduksi build. Skrip uji GUI sementara dan gambar di `.tools` tidak termasuk Git.
+ZIP lokal `artifacts/PowerTimer-Simulasi-win-x64.zip` memiliki SHA256 `EF0CD28FD6592277DF70685ACBD8B016BBE110E23133508E69575731786698F3`. Ikuti [README](../README.md) untuk mereproduksi build. Skrip uji GUI sementara dan gambar di `.tools` tidak termasuk Git.
 
 Untuk M05 dan M06, [konfigurasi uji offline](TESTING.md#uji-offline-pada-windows-sandbox) berhasil dibuat. XML, sintaks perintah, hash dan satu-satunya pemetaan baca-saja sudah diperiksa. Host Windows 11 Home Single Language tidak mendukung [Windows Sandbox](https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/). Gunakan PC atau VM uji Windows x64 bersih untuk M05 dan M06.
+
+## VirtualBox untuk M05 dan M06
+
+VM lokal `PowerTimer-Test` memakai Windows 11 Home x64, 2 CPU virtual, RAM 4 GiB, VDI dinamis 64 GiB, EFI, Secure Boot dan TPM 2.0. Jaringan, clipboard bersama dan seret-lepas dinonaktifkan. ISO instalasi sudah dilepas. Snapshot `Windows11-Offline-Sebelum-Uji` dibuat setelah VM macet dan dimatikan paksa. Pemulihan snapshot dapat menampilkan ulang pilihan privasi.
+
+Hasil terbaru di VM offline:
+
+- Debug dan Release masing-masing lulus 79 dari 79 tes. Paket perbaikan diekstrak dari DVD baca-saja, SHA-256 cocok dengan hasil build lokal, dan aplikasi berjalan tanpa adapter daya.
+- Pengujian fungsi terarah memeriksa Matikan komputer, Mulai ulang, Tidur, dan Hibernasi lewat ViewModel dan pelaksana simulasi dengan jam terkendali. Delapan skenario lulus di VM. Setiap tindakan memicu satu simulasi pada tenggat, tidak memicu simulasi sebelum tenggat, dan menghasilkan nol permintaan jika dibatalkan. Kedua DLL yang dipakai cocok dengan DLL paket hasil ekstraksi.
+- M01 mengonfirmasi target bergeser 15 menit lewat tray. Uji tambahan dengan DLL paket perbaikan menunjukkan hitung mundur jendela dan tray sama pada 02:14:59. Escape di dialog mempertahankan timer, pilihan keluar membatalkannya, dan ikon dilepas.
+- Pada M02, Tab, Shift+Tab, Enter, Space, dan Escape diperiksa. Bingkai fokus hitung mundur diperjelas dan terlihat pada tema normal dan kontras tinggi. Narrator mengikuti fokus di VM. Rekaman suara VM tidak dapat ditinjau, sehingga hasil audio sebelumnya dari komputer pengembangan tetap menjadi bukti terpisah.
+- M03 mencakup 100%, 125% dan tema kontras tinggi Windows. Angka 24 jam, target besok, pesan peringatan dan tombol batal diperiksa. Render WPF pada empat skala dan dua palet kontras melengkapi uji tersebut.
+- M04 menampilkan notifikasi Windows saat peringatan pertama. Tambahan 5 menit menghapus peringatan, lalu timer dapat dibatalkan. Percobaan satu menit berikutnya mencapai hasil Simulasi selesai.
+- M05 menunjukkan preferensi masih terbaca setelah aplikasi dibuka ulang dalam kondisi siap. JSON hanya berisi `schemaVersion`, `lastAction`, dan `durationMinutes`. Pemeriksaan setelah keluar menemukan nol proses PowerTimer.

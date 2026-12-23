@@ -50,6 +50,13 @@ public class WindowLayoutTests
                     var remaining = Assert.Single(controls.OfType<TextBlock>(),
                         t => t.Name == "Remaining");
                     Assert.Equal("24:00:00", remaining.Text);
+                    var focusFrame = Assert.IsType<Border>(VisualTreeHelper.GetParent(remaining));
+                    Assert.Equal(new Thickness(2), focusFrame.BorderThickness);
+                    Assert.Null(focusFrame.BorderBrush);
+                    var focus = Assert.Single(focusFrame.Style.Triggers.OfType<Trigger>(),
+                        trigger => trigger.Property == UIElement.IsKeyboardFocusWithinProperty);
+                    Assert.Equal(true, focus.Value);
+                    Assert.Contains(focus.Setters.OfType<Setter>(), setter => setter.Property == Border.BorderBrushProperty);
                     var peer = new TextBlockAutomationPeer(remaining);
                     var name = peer.GetName();
                     Assert.Contains("Enter", name);
