@@ -41,3 +41,11 @@ Hasil terbaru di VM offline:
 - M03 mencakup 100%, 125% dan tema kontras tinggi Windows. Angka 24 jam, target besok, pesan peringatan dan tombol batal diperiksa. Render WPF pada empat skala dan dua palet kontras melengkapi uji tersebut.
 - M04 menampilkan notifikasi Windows saat peringatan pertama. Tambahan 5 menit menghapus peringatan, lalu timer dapat dibatalkan. Percobaan satu menit berikutnya mencapai hasil Simulasi selesai.
 - M05 menunjukkan preferensi masih terbaca setelah aplikasi dibuka ulang dalam kondisi siap. JSON hanya berisi `schemaVersion`, `lastAction`, dan `durationMinutes`. Pemeriksaan setelah keluar menemukan nol proses PowerTimer.
+
+## Uji matikan VM dengan aksi nyata
+
+Pada uji pertama, timer Matikan komputer selama satu menit di VM offline mencapai tenggat dalam mode AKSI NYATA. Windows menolak akses dan VM tetap berjalan. Build awal memanggil `ExitWindowsEx` tanpa mengaktifkan `SeShutdownPrivilege` pada token proses. Lihat [persyaratan ExitWindowsEx](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-exitwindowsex).
+
+Adapter kini mengaktifkan hak yang sudah tersedia selama pemanggilan API daya dan mengembalikan keadaan token setelah permintaan. Build Release dengan adapter berhasil. Debug dan Release standar masing-masing lulus 79 dari 79 tes. Pada pengulangan timer satu menit, VirtualBox mempertahankan status Running sebelum tenggat lalu beralih ke Powered Off. Lihat [langkah reproduksi dan regresi](TESTING.md#regresi-matikan-vm-dengan-aksi-nyata). Uji mulai ulang, tidur dan hibernasi nyata belum dijalankan. Pada VM ini aplikasi menandai Tidur dan Hibernasi tidak didukung.
+
+Setelah VM dinyalakan kembali, log System Windows mencatat Event ID 1074 pada waktu tenggat. Proses `dotnet.exe` yang menjalankan PowerTimer meminta power off terencana dengan kode `0x80000000`.

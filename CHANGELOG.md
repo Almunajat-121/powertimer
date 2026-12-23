@@ -6,6 +6,8 @@ Catat perubahan yang sudah tersedia dan berdampak pada pengguna atau pengembang.
 
 ### Diperbaiki
 
+- Mode aksi nyata memakai hak daya yang tersedia pada token proses saat meminta tindakan ke Windows. Penolakan izin tetap ditampilkan jika hak itu tidak tersedia.
+
 - Angka hitung mundur kini memiliki bingkai fokus yang mengikuti warna tema saat menerima fokus keyboard.
 
 - Garis batas tombol sekunder dan pilihan tindakan tetap terlihat saat warna panel sama dengan latar dalam mode kontras tinggi.

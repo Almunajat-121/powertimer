@@ -68,6 +68,12 @@ Jika [Windows Sandbox](https://learn.microsoft.com/en-us/windows/security/applic
 3. Jalankan M01 di dalam sandbox. Setelah batal dan keluar, periksa ikon dan proses PowerTimer sudah hilang. Periksa `C:\PowerTimer\TestResults\PowerTimer\settings.json` untuk M05. Hanya `schemaVersion`, `lastAction`, dan `durationMinutes` yang boleh tersimpan.
 4. Di dalam sandbox yang sama, jalankan `C:\PowerTimer\PowerTimer.exe --simulate --test-profile`. Pastikan formulir menampilkan pilihan awal timer terakhir, tanpa hitung mundur aktif. Keluar dan catat hasil di host sebelum menutup sandbox.
 
+## Regresi matikan VM dengan aksi nyata
+
+Jalankan pemeriksaan ini di VM uji setelah pengguna menyetujui tindakan dan durasinya. Gunakan build Release dengan `EnableWindowsPower=true`. Buka aplikasi dengan `--real` dan konfirmasi label **AKSI NYATA**.
+
+Untuk mereproduksi penolakan akses pada build sebelum perbaikan, pilih **Matikan komputer**, atur satu menit dan tunggu sampai tenggat. PowerTimer menampilkan **Permintaan gagal** dan VM tetap berjalan meski akun tamu memiliki hak mematikan sistem. Pada build perbaikan, ulangi langkah yang sama dan periksa status VM dari host. Uji lulus jika VM tetap berjalan sebelum tenggat, lalu beralih ke **Powered Off** setelah timer selesai. Catat status VirtualBox beserta hasil yang sempat terlihat di aplikasi.
+
 ## Format bukti
 
 Gunakan satu baris per kelompok pengujian dalam catatan sesi. Contoh format berikut belum berisi hasil aktual.
