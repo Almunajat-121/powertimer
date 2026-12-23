@@ -121,6 +121,7 @@ internal sealed class WindowsTray : ITraySurface
     private readonly ToolStripMenuItem cancel;
     private readonly ToolStripMenuItem quit;
     private readonly Action open;
+    private readonly Icon applicationIcon;
     private NotifyIcon icon;
 
     public event Action<string>? Extend;
@@ -129,6 +130,9 @@ internal sealed class WindowsTray : ITraySurface
     public WindowsTray(Action open, Action exit)
     {
         this.open = open;
+        var iconResource = new Uri("pack://application:,,,/PowerTimer;component/Assets/PowerTimer.ico");
+        using (var stream = System.Windows.Application.GetResourceStream(iconResource).Stream)
+            applicationIcon = new Icon(stream, SystemInformation.SmallIconSize);
         menu.Items.Add("Buka PowerTimer", null, (_, _) => open());
         menu.Items.Add(status);
         menu.Items.Add(target);
@@ -146,7 +150,7 @@ internal sealed class WindowsTray : ITraySurface
 
     private NotifyIcon CreateIcon()
     {
-        var result = new NotifyIcon { ContextMenuStrip = menu, Icon = SystemIcons.Application };
+        var result = new NotifyIcon { ContextMenuStrip = menu, Icon = applicationIcon };
         result.MouseClick += (_, e) => { if (e.Button == MouseButtons.Left) open(); };
         return result;
     }
@@ -183,6 +187,7 @@ internal sealed class WindowsTray : ITraySurface
     {
         icon.Visible = false;
         icon.Dispose();
+        applicationIcon.Dispose();
         menu.Dispose();
     }
 }

@@ -49,3 +49,7 @@ Pada uji pertama, timer Matikan komputer selama satu menit di VM offline mencapa
 Adapter kini mengaktifkan hak yang sudah tersedia selama pemanggilan API daya dan mengembalikan keadaan token setelah permintaan. Build Release dengan adapter berhasil. Debug dan Release standar masing-masing lulus 79 dari 79 tes. Pada pengulangan timer satu menit, VirtualBox mempertahankan status Running sebelum tenggat lalu beralih ke Powered Off. Lihat [langkah reproduksi dan regresi](TESTING.md#regresi-matikan-vm-dengan-aksi-nyata). Uji mulai ulang, tidur dan hibernasi nyata belum dijalankan. Pada VM ini aplikasi menandai Tidur dan Hibernasi tidak didukung.
 
 Setelah VM dinyalakan kembali, log System Windows mencatat Event ID 1074 pada waktu tenggat. Proses `dotnet.exe` yang menjalankan PowerTimer meminta power off terencana dengan kode `0x80000000`.
+
+## Ikon PowerTimer
+
+Gambar dari pengguna dikemas menjadi satu ICO untuk berkas aplikasi, jendela utama dan tray. Debug dan Release standar masing-masing lulus 79 tes, dan build Release dengan adapter berhasil. Paket simulasi baru memiliki SHA-256 `48253FCF79A7C739B44EBCA8976374E61F5195E6D68A0393D78C40AA6EFCC96C`. Hash cocok setelah dipindahkan ke VM offline. Jendela, taskbar dan tray menampilkan ikon baru saat aplikasi berada dalam mode SIMULASI.

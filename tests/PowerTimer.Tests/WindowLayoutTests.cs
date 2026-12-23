@@ -27,6 +27,7 @@ public class WindowLayoutTests
                 var timer = new TimerCoordinator(clock, simulation);
                 var view = new MainViewModel(timer, clock, simulation);
                 var window = new MainWindow { DataContext = view };
+                Assert.NotNull(window.Icon);
 
                 foreach (int width in new[] { 440, 340 })
                 {

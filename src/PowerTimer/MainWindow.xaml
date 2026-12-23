@@ -1,7 +1,8 @@
 <Window x:Class="PowerTimer.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="PowerTimer" Width="456" Height="600" MinWidth="340" MinHeight="260"
+        Title="PowerTimer" Icon="/PowerTimer;component/Assets/PowerTimer.ico"
+        Width="456" Height="600" MinWidth="340" MinHeight="260"
         WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="14"
         UseLayoutRounding="True" Background="{DynamicResource CanvasBrush}"
         Foreground="{DynamicResource Ink}" Language="id-ID">

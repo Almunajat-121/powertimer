@@ -18,6 +18,7 @@ Catat perubahan yang sudah tersedia dan berdampak pada pengguna atau pengembang.
 
 ### Ditambahkan
 
+- Logo PowerTimer pada berkas aplikasi, jendela utama, dan ikon area notifikasi.
 - Pratinjau simulasi WPF dengan preset, tambah waktu, peringatan, pembatalan dan menu area notifikasi.
 - Preferensi JSON, satu instans per sesi, penanganan interupsi dan pengujian dengan waktu buatan.
 - Pembuatan ZIP simulasi mandiri untuk Windows x64. Validasi manual pada mesin bersih belum selesai.
