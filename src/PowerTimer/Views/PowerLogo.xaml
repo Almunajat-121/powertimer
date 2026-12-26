@@ -1,0 +1,14 @@
+<UserControl x:Class="PowerTimer.Views.PowerLogo"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Width="24" Height="24" Focusable="False" IsHitTestVisible="False">
+    <Grid>
+        <Rectangle RadiusX="6" RadiusY="6" Fill="#202C39" Stroke="#485767"/>
+        <Path Data="M14,5 A7.5,7.5 0 0 1 18.8,9" Stroke="#43566B" StrokeThickness="2"/>
+        <Path Data="M8,5.65 A7.5,7.5 0 1 0 18.8,9" Stroke="#76DCC9" StrokeThickness="2"
+              StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+        <Path Data="M12,3.7 L12,11.2" Stroke="White" StrokeThickness="2"
+              StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+        <Path Data="M16,5.35 L15.6,6.1" Stroke="White" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+    </Grid>
+</UserControl>

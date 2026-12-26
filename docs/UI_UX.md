@@ -4,12 +4,14 @@ Pengguna harus dapat menjawab tiga pertanyaan dalam sekali lihat. Apa yang akan 
 
 ## Jendela utama
 
-Gunakan satu jendela WPF dengan bingkai standar Windows. Ukuran konten awal 440 × 560 DIP dan lebar minimum 340 DIP. Sesuaikan tinggi dengan area kerja monitor. Pada ruang sempit, susun kontrol secara vertikal dan izinkan gulir. Pertahankan akses ke tombol Batalkan timer.
+Jendela WPF berukuran 400 × 540 DIP dengan bilah judul ringkas, tombol minimalkan dan tutup. Sesuaikan tinggi dengan area kerja monitor. Pertahankan akses ke tombol Batalkan timer.
+
+Pertahankan garis pemisah di bawah judul tanpa bingkai luar. Saat peringatan, gunakan warna kuning pada ikon, angka dan tombol batal. Indikator fokus muncul saat navigasi keyboard. Fokus otomatis pada angka tetap mendukung pembaca layar.
 
 | Urutan | Saat siap | Saat aktif |
 |---|---|---|
 | 1 | Nama aplikasi dan label mode | Nama aplikasi dan label mode yang sama |
-| 2 | Pemilih tindakan berbentuk daftar | Tindakan aktif dalam teks besar |
+| 2 | Empat tindakan dalam susunan 2 × 2 | Tindakan aktif dalam teks besar |
 | 3 | Kolom Jam dan Menit dengan label permanen | Sisa HH:mm:ss dengan digit berlebar tetap |
 | 4 | Preset 15 mnt, 30 mnt, 1 jam, 2 jam | Target lokal dan hari, misalnya Besok pukul 01.44.22 |
 | 5 | Pratinjau waktu target | Tombol +5 menit, +15 menit, +30 menit |
@@ -20,7 +22,7 @@ Hindari grafik bergerak atau animasi per detik. Sisa waktu menjadi elemen paling
 
 ## Contoh tampilan dalam kata-kata
 
-**Siap** — Label SIMULASI, tindakan Matikan komputer, input 02 jam 00 menit. Pratinjau “Jika dimulai sekarang, timer selesai besok pukul 01.44.22”. Tombol “Simulasikan mati dalam 2 jam”.
+**Siap** — Pilih tindakan dan durasi. Pratinjau menampilkan hari serta waktu target. Tombol Simulasikan timer atau Mulai timer membuka dialog konfirmasi.
 
 **Berjalan** — Judul “Matikan komputer”, angka **01:30:00**, target “Besok pukul 01.44.22”, tiga pilihan tambah waktu, lalu tombol “Batalkan timer”. Jangan tampilkan pemilih tindakan yang masih bisa diubah.
 
@@ -28,9 +30,8 @@ Hindari grafik bergerak atau animasi per detik. Sisa waktu menjadi elemen paling
 
 ## Mode dan umpan balik
 
-- **SIMULASI** menjadi mode awal. Tampilkan “Tidak ada perubahan daya pada komputer.” Di Debug, sembunyikan opsi nyata.
-- **AKSI NYATA** hanya tersedia di build yang mendukungnya. Pemilihan eksplisit berlaku selama sesi. Jelaskan bahwa pekerjaan yang belum disimpan berisiko hilang. Jangan jadikan Enter pada saat aplikasi dibuka sebagai jalan pintas memulai aksi nyata.
-- Contoh tombol nyata “Matikan dalam 30 menit”, “Mulai ulang dalam 1 jam”, “Tidur dalam 15 menit”, dan “Hibernasi dalam 2 jam”. Untuk nilai campuran gunakan “1 jam 15 menit”.
+- **SIMULASI** berlaku untuk build standar dan ketika aplikasi menerima argumen `--simulate`.
+- **AKSI NYATA** menjadi mode awal paket portable khusus. Dialog konfirmasi setiap timer menyebutkan tindakan, durasi, perkiraan waktu selesai, dan pengingat untuk menyimpan pekerjaan. Pilihan bawaan adalah Kembali.
 - Saat mengirim permintaan, nonaktifkan tombol yang sudah tidak berlaku. Tampilkan “Mengirim permintaan ke Windows…”. Hindari menampilkan sukses sebelum ada hasil.
 
 | Kondisi | Teks yang disarankan | Langkah pengguna |
@@ -55,20 +56,20 @@ Hindari grafik bergerak atau animasi per detik. Sisa waktu menjadi elemen paling
 - Gunakan hitung mundur detik di jendela. Untuk notifikasi statis, sebutkan mode dan target tetap, misalnya “Simulasi mati dijadwalkan pukul 01.44.22”. Hindari angka sisa detik yang akan usang.
 - Setelah dialog keluar ditutup dengan Escape atau Tetap berjalan, kembalikan fokus ke pemicu bila tersedia. Jika menu tray sudah tertutup, pertahankan akses keyboard melalui ikon tray tanpa membuka jendela secara paksa.
 
-## Gaya visual awal
+## Tema dan tata letak
 
-| Token | Nilai | Pemakaian |
+Tombol tema di sebelah kiri minimalkan beralih dari Sistem ke Terang, Gelap, lalu kembali ke Sistem. Mode Sistem mengikuti pilihan warna aplikasi Windows. Kontras tinggi Windows mengutamakan warna sistem. Ikon bilah judul dan konfirmasi memakai vektor 24 DIP. EXE dan tray tetap memakai ICO.
+
+| Elemen | Gelap | Terang |
 |---|---|---|
-| Background | `#10151D` | Latar jendela |
-| Surface | `#1B2533` | Area input dan panel |
-| TextPrimary | `#F5F7FA` | Judul dan angka |
-| TextSecondary | `#BAC7D8` | Label dan bantuan |
-| Accent | `#75DCC8` | Tombol utama dengan teks gelap |
-| Warning | `#FFD089` | Ikon dan pesan peringatan |
-| Danger | `#FFAAAA` | Teks kesalahan dan aksi keluar yang membatalkan |
-| Focus | `#9DCBFF` | Garis fokus keyboard |
+| Latar | `#1B1D1F` | `#F6F8F9` |
+| Panel | `#232529` | `#FFFFFF` |
+| Teks | `#E2E3E7` | `#19272D` |
+| Teks sekunder | `#B8BCC5` | `#50616A` |
+| Aksen | `#6DE4BC` | `#006B58` |
+| Peringatan | `#FFC226` | `#935000` |
 
-Gunakan Segoe UI untuk teks dan Consolas atau angka tabular untuk countdown. Ukuran awal 14 DIP untuk isi, 20 DIP untuk judul, dan 56 DIP untuk timer. Gunakan grid jarak 8 DIP, margin luar 24 DIP, serta tinggi tombol minimal 40 DIP. Pastikan tombol Batalkan mudah ditemukan dalam kondisi peringatan.
+Gunakan Segoe UI dengan angka tabular. Sisakan 24 DIP di sisi kiri dan kanan serta 20 DIP di bawah tombol utama pada ukuran normal. Bagian formulir bisa digulir ketika tinggi terbatas.
 
 ## Aksesibilitas
 

@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Automation.Peers;
+using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
 using PowerTimer.ViewModels;
@@ -10,15 +11,17 @@ namespace PowerTimer;
 
 public partial class MainWindow : Window
 {
-    private readonly Dictionary<object, object> _palette = new();
+    internal ThemeChoice Theme { get; private set; }
+    internal event Action<ThemeChoice>? ThemeChanged;
     private (bool Ready, bool Active, bool Warning, bool Terminal, bool Executing)? _previous;
 
     public MainWindow()
     {
         InitializeComponent();
         MaxHeight = SystemParameters.WorkArea.Height;
-        SizeChanged += (_, _) => Layout.Margin = ActualHeight < 360 ? new Thickness(16, 6, 16, 6) : new Thickness(24);
-        ApplyContrast(SystemParameters.HighContrast);
+        SizeChanged += (_, _) => Layout.Margin = ActualHeight < 520 ? new Thickness(16, 6, 16, 6) : new Thickness(24, 20, 24, 20);
+        SelectTheme(ThemeChoice.System);
+        Loaded += (_, _) => Microsoft.Win32.SystemEvents.UserPreferenceChanged += PreferencesChanged;
         SystemParameters.StaticPropertyChanged += SystemChanged;
         DataContextChanged += (_, e) =>
         {
@@ -34,8 +37,19 @@ public partial class MainWindow : Window
         Closed += (_, _) =>
         {
             SystemParameters.StaticPropertyChanged -= SystemChanged;
+            Microsoft.Win32.SystemEvents.UserPreferenceChanged -= PreferencesChanged;
             if (DataContext is MainViewModel current) current.PropertyChanged -= ViewStateChanged;
         };
+    }
+
+    private void CloseWindow(object sender, RoutedEventArgs e) => Close();
+
+    private void MinimizeWindow(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
+
+    private void SelectDuration(object sender, KeyboardFocusChangedEventArgs e)
+    {
+        var field = (TextBox)sender;
+        field.Dispatcher.InvokeAsync(() => field.SelectAll(), DispatcherPriority.Input);
     }
 
     private void ViewStateChanged(object? sender, PropertyChangedEventArgs args)
@@ -88,23 +102,39 @@ public partial class MainWindow : Window
         if (args.PropertyName == nameof(SystemParameters.HighContrast)) ApplyContrast(SystemParameters.HighContrast);
     }
 
-    internal void ApplyContrast(bool highContrast)
+    private void PreferencesChanged(object sender, Microsoft.Win32.UserPreferenceChangedEventArgs args)
     {
-        if (!highContrast)
+        Dispatcher.InvokeAsync(() =>
         {
-            foreach (var pair in _palette) Resources[pair.Key] = pair.Value;
-            return;
-        }
-        foreach (var key in new[] { "CanvasBrush", "Panel", "ControlBorder", "Ink", "Muted", "Accent", "OnAccent", "Warning", "Error", "Focus" })
+            if (Theme == ThemeChoice.System) ApplyContrast(SystemParameters.HighContrast);
+        });
+    }
+
+    internal void ApplyContrast(bool highContrast) => WindowTheme.Apply(this, Theme, highContrast);
+
+    private void CycleTheme(object sender, RoutedEventArgs args)
+    {
+        SelectTheme(Theme switch
         {
-            _palette.TryAdd(key, Resources[key]);
-            Resources[key] = key switch
-            {
-                "CanvasBrush" or "Panel" => SystemColors.WindowBrush,
-                "Accent" => SystemColors.HighlightBrush,
-                "OnAccent" => SystemColors.HighlightTextBrush,
-                _ => SystemColors.WindowTextBrush
-            };
-        }
+            ThemeChoice.System => ThemeChoice.Light,
+            ThemeChoice.Light => ThemeChoice.Dark,
+            _ => ThemeChoice.System
+        });
+        ThemeChanged?.Invoke(Theme);
+    }
+
+    internal void SelectTheme(ThemeChoice choice)
+    {
+        Theme = choice;
+        ApplyContrast(SystemParameters.HighContrast);
+        var (icon, hint) = choice switch
+        {
+            ThemeChoice.Light => ("\uE706", "Tema terang. Beralih ke gelap"),
+            ThemeChoice.Dark => ("\uE708", "Tema gelap. Ikuti sistem"),
+            _ => ("\uE7F4", "Tema sistem. Beralih ke terang")
+        };
+        ThemeButton.Content = icon;
+        ThemeButton.ToolTip = hint;
+        AutomationProperties.SetName(ThemeButton, hint);
     }
 }

@@ -21,6 +21,7 @@
   </ItemGroup>
   <PropertyGroup Condition="'$(Configuration)' == 'Release' And '$(EnableWindowsPower)' == 'true'">
     <DefineConstants>$(DefineConstants);WINDOWS_POWER</DefineConstants>
+    <DefineConstants Condition="'$(PortablePower)' == 'true' And '$(PublishSingleFile)' == 'true' And '$(SelfContained)' == 'true'">$(DefineConstants);PORTABLE_POWER</DefineConstants>
   </PropertyGroup>
   <ItemGroup Condition="'$(Configuration)' == 'Release' And '$(EnableWindowsPower)' == 'true'">
     <ProjectReference Include="..\PowerTimer.Windows\PowerTimer.Windows.csproj" />

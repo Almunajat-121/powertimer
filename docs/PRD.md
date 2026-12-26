@@ -11,7 +11,7 @@ Versi pertama berhasil bila pengguna bisa memulai timer dua jam dari preset, mel
 ## Alur utama
 
 1. Buka aplikasi. Pilih tindakan dan durasi. Pratinjau menunjukkan tanggal serta jam target.
-2. Tekan tombol mulai yang menyebut tindakan dan durasi. Timer belum berjalan saat pengguna hanya memilih preset.
+2. Pilih Mulai timer atau Simulasikan timer. Dialog menampilkan tindakan, durasi, dan perkiraan waktu selesai. Timer hanya dimulai setelah pengguna mengonfirmasi. Kembali dan Escape tidak memulai timer.
 3. Minimalkan ke tray bila perlu. Lihat sisa waktu dan target dari jendela atau tray.
 4. Tambah waktu, batalkan, atau biarkan timer selesai. Selama 60 detik terakhir, tampilkan peringatan dengan akses langsung ke pembatalan.
 5. Setelah batas waktu, tampilkan hasil simulasi, status permintaan ke Windows, atau pesan kegagalan. Jangan mengirim tindakan kedua untuk timer yang sama.

@@ -5,7 +5,10 @@ using PowerTimer.Services;
 
 namespace PowerTimer.ViewModels;
 
-public sealed record ActionOption(PowerAction Action, string Label, bool IsSupported);
+public sealed record ActionOption(PowerAction Action, string Label, bool IsSupported)
+{
+    public string ShortLabel => Action == PowerAction.Shutdown ? "Matikan" : MainViewModel.Label(Action);
+}
 
 public sealed class MainViewModel : INotifyPropertyChanged
 {
@@ -15,6 +18,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private ActionOption? selected;
     private TimerSnapshot current;
     private readonly SettingsStore? store;
+    private readonly Func<string, bool>? confirmStart;
     public Task PendingSave { get; private set; } = Task.CompletedTask;
     public string Notice { get; private set; } = "";
     public void SetNotice(string message)
@@ -31,10 +35,12 @@ public sealed class MainViewModel : INotifyPropertyChanged
         SetMinutes(settings.DurationMinutes);
     }
 
-    public MainViewModel(TimerCoordinator timer, ITimeSource time, IPowerExecutor executor, SettingsStore? store = null, bool simulation = true)
+    public MainViewModel(TimerCoordinator timer, ITimeSource time, IPowerExecutor executor,
+        SettingsStore? store = null, bool simulation = true, Func<string, bool>? confirmStart = null)
     {
         this.timer = timer;
         this.store = store;
+        this.confirmStart = confirmStart;
         IsSimulation = simulation;
         this.time = time;
         current = timer.Snapshot;
@@ -93,10 +99,10 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public string DurationError => Duration != TimeSpan.Zero ? "" :
         int.TryParse(minutes, out int m) && m > 59 ? "Masukkan menit dari 0 sampai 59." :
         "Isi jam dan menit dengan angka. Durasi 1 menit hingga 24 jam.";
-    public string Preview => Duration == TimeSpan.Zero ? "" : "Selesai " + FormatTarget(TimerDuration.Target(time, Duration));
+    public string Preview => Duration == TimeSpan.Zero || selected?.IsSupported != true ? "" :
+        $"{(IsSimulation ? "Simulasi selesai" : Outcome(selected.Action))} {FormatTarget(TimerDuration.Target(time, Duration))}";
     public string StartLabel => selected == null ? "Pilih tindakan" : Duration == TimeSpan.Zero ? "Pilih durasi" :
-        IsSimulation ? $"Simulasikan {Verb(selected.Action)} dalam {Description(Duration)}" :
-        $"{selected.Label} dalam {Description(Duration)}";
+        IsSimulation ? "Simulasikan timer" : "Mulai timer";
     public string ActionLabel => Label(current.Action);
     public string Remaining => TimerDuration.Format(current.Remaining);
     public string Target => current.TargetLocal is { } target ? FormatTarget(target) : "";
@@ -111,7 +117,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     };
     public string Message => current.State switch
     {
-        TimerState.Warning when !IsSimulation => $"{ActionLabel} dalam {(int)Math.Ceiling(current.Remaining.TotalSeconds)} detik. Simpan pekerjaanmu.",
+        TimerState.Warning when !IsSimulation => $"{Outcome(current.Action)} dalam {(int)Math.Ceiling(current.Remaining.TotalSeconds)} detik. Simpan pekerjaanmu.",
         TimerState.Warning => $"Simulasi selesai dalam {(int)Math.Ceiling(current.Remaining.TotalSeconds)} detik. Komputer tetap menyala.",
         TimerState.Executing => IsSimulation ? "Memproses simulasi…" : "Mengirim permintaan ke Windows…",
         TimerState.Completed when current.Result?.Status == ExecutionStatus.Simulated => "Tidak ada tindakan daya yang dijalankan.",
@@ -132,7 +138,14 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _ => throw new ArgumentOutOfRangeException(nameof(action))
     };
 
-    private static string Verb(PowerAction action) => action == PowerAction.Shutdown ? "mati" : Label(action).ToLowerInvariant();
+    private static string Outcome(PowerAction action) => action switch
+    {
+        PowerAction.Shutdown => "Komputer akan dimatikan",
+        PowerAction.Restart => "Komputer akan dimulai ulang",
+        PowerAction.Sleep => "Komputer akan masuk mode Tidur",
+        PowerAction.Hibernate => "Komputer akan masuk mode Hibernasi",
+        _ => throw new ArgumentOutOfRangeException(nameof(action))
+    };
 
     private static string Description(TimeSpan value)
     {
@@ -156,7 +169,12 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     private void Start()
     {
-        if (selected == null || !timer.Start(selected.Action, Duration)) return;
+        if (selected is not { IsSupported: true } choice) return;
+        var duration = Duration;
+        var action = IsSimulation ? $"Simulasi {choice.Label} selesai" : Outcome(choice.Action);
+        var description = $"{action} dalam {Description(duration)}.\nPerkiraan selesai {FormatTarget(TimerDuration.Target(time, duration))}.";
+        if (!(confirmStart?.Invoke(description) ?? IsSimulation)) return;
+        if (!timer.Start(choice.Action, duration)) return;
         SetNotice("");
         if (store != null) PendingSave = SaveAsync(store, timer.Snapshot);
     }

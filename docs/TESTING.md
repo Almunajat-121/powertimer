@@ -43,6 +43,7 @@ Gunakan waktu mulai tetap, misalnya 20 Desember 2026 pukul 23.44.22 pada zona UT
 | I06 | Ubah dukungan hibernasi antara Mulai dan eksekusi lewat fake | Aksi ditolak dengan alasan. Tidak beralih ke Tidur |
 | I07 | Palsukan hasil Requested dan hasil Simulated | UI tidak mengklaim komputer sudah mati. Hanya simulasi menyatakan tidak ada aksi nyata |
 | I08 | Keluar saat aktif lalu pilih Tetap berjalan. Ulangi dan pilih Batalkan timer dan keluar | Pilihan pertama mempertahankan ID dan tenggat. Pilihan kedua membatalkan sebelum proses berakhir |
+| I09 | Konfirmasi timer dan pilihan mode portable | Uji pemilihan mode tanpa memuat adapter. Hanya paket portable khusus meminta mode nyata tanpa argumen. Periksa empat tindakan dengan pelaksana palsu. Tanpa persetujuan, timer tetap siap. |
 
 ## Pemeriksaan manual dalam simulasi
 
@@ -50,6 +51,8 @@ Gunakan waktu mulai tetap, misalnya 20 Desember 2026 pukul 23.44.22 pada zona UT
 - **M02 · Keyboard dan pembaca layar.** Gunakan Tab, Shift+Tab, Enter, Space, dan Escape. Pastikan fokus terlihat, mode diumumkan, dan angka tidak dibacakan terus-menerus.
 - **M03 · Tampilan.** Periksa skala 100%, 125%, 150%, 200%, dan tema kontras tinggi pada lingkungan uji. Pastikan target hari berikutnya, pesan panjang, tombol Batal, serta angka 24:00:00 tidak terpotong.
 - **M04 · Menit terakhir.** Mulai simulasi 1 menit. Periksa satu peringatan, tambah 5 menit, lalu batalkan. Jalankan simulasi 1 menit terpisah hingga selesai dan periksa hasil simulasi.
+- **M08 · Tema dan tata letak.** Dalam simulasi, pilih Sistem, Terang dan Gelap. Periksa ikon, jarak bawah tombol, dialog dan fokus Tab. Ganti tema saat timer berjalan dan pastikan target tetap sama. Buka ulang profil yang sama dan periksa pilihan terakhir.
+- **M07 · Konfirmasi portable.** Tutup instans lama. Jalankan salinan EXE dengan `--simulate --test-profile`. Periksa label SIMULASI sebelum melanjutkan. Pilih 2 jam, buka dialog dan pilih Kembali. Pastikan timer belum berjalan. Konfirmasi simulasi, tambah 15 menit, periksa perubahan target, lalu batalkan.
 - **M05 · Privasi dan pemulihan.** Pada lingkungan uji offline, mulai timer, batalkan dan keluar. Periksa JSON hanya memiliki kunci yang direncanakan. Buka ulang dan pastikan kondisi Idle.
 - **M06 · Paket.** Ekstrak paket kandidat rilis pada lingkungan Windows x64 yang bersih. Jalankan dalam simulasi, ulangi M01, lalu keluar. Pastikan tidak ada ikon tray atau proses yatim.
 

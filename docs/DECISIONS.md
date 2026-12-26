@@ -56,6 +56,10 @@ Prioritaskan alur durasi, peringatan, penambahan, pembatalan, dan tray. Batas sa
 
 Debug, Release standar dan ZIP lokal memakai simulasi. Referensi adapter memerlukan Release khusus dengan properti build `EnableWindowsPower`. Proyek uji menolak properti aktif. Dalam kompilasi khusus, pemilihan tindakan nyata tetap memerlukan argumen tunggal yang sesuai dan konfirmasi sesi. Setiap kombinasi dengan `--simulate` selalu memilih simulasi. Lihat [arsitektur](ARCHITECTURE.md).
 
+## D10 · Portable untuk penggunaan pribadi
+
+Menggantikan aturan konfirmasi sesi D09. Paket Release mandiri satu berkas dengan `PortablePower=true` dan `EnableWindowsPower=true` membuka mode nyata tanpa argumen. Release dengan adapter tetap menerima `--real` sebagai argumen tunggal. Semua kombinasi dengan `--simulate` tetap memakai simulasi. Persetujuan diminta setiap kali pengguna memulai timer. Mode dan timer aktif tidak disimpan.
+
 ## Cara mencatat perubahan
 
 Gunakan ID berikutnya, judul, status, persoalan yang dihadapi, pilihan yang diambil, dampak dan kondisi peninjauan ulang. Hubungkan perubahan ke [persyaratan](PRD.md), [arsitektur](ARCHITECTURE.md), dan [tugas](TASKS.md) yang terdampak.

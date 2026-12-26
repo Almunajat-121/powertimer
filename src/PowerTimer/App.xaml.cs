@@ -14,13 +14,18 @@ public partial class App : Application
     private TrayService? tray;
     private PowerMonitor? monitor;
 
+    internal static bool RequestsRealPower(string[] args, bool portable) =>
+        args is ["--real"] || (portable && args.Length == 0);
+
     public static IPowerExecutor SelectExecutor(string[] args)
     {
 #if WINDOWS_POWER && !DEBUG
-        if (args is ["--real"] && MessageBox.Show(
-            "Aktifkan tindakan daya nyata untuk sesi ini? Pekerjaan yang belum disimpan bisa hilang.",
-            "PowerTimer · AKSI NYATA", MessageBoxButton.YesNo, MessageBoxImage.Warning,
-            MessageBoxResult.No) == MessageBoxResult.Yes)
+#if PORTABLE_POWER
+        const bool portable = true;
+#else
+        const bool portable = false;
+#endif
+        if (RequestsRealPower(args, portable))
             return new PowerTimer.Windows.WindowsPowerExecutor();
 #endif
         return new SimulationExecutor();
@@ -51,12 +56,30 @@ public partial class App : Application
         var executor = SelectExecutor(e.Args);
         var timer = new TimerCoordinator(time, executor);
         var dataRoot = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-        if (e.Args.Contains("--simulate") && e.Args.Contains("--test-profile"))
+        if (e.Args.Contains("--test-profile"))
             dataRoot = Path.Combine(AppContext.BaseDirectory, "TestResults");
         var store = new SettingsStore(Path.Combine(dataRoot, "PowerTimer", "settings.json"));
-        var view = new MainViewModel(timer, time, executor, store, executor is SimulationExecutor);
+        var themePath = Path.Combine(dataRoot, "PowerTimer", "theme.txt");
+        var window = new MainWindow();
+        window.SelectTheme(await ThemePreference.LoadAsync(themePath));
+        Task pendingTheme = Task.CompletedTask;
+        async Task SaveThemeAsync(Task previous, ThemeChoice theme)
+        {
+            await previous;
+            await ThemePreference.SaveAsync(themePath, theme);
+        }
+        window.ThemeChanged += theme => pendingTheme = SaveThemeAsync(pendingTheme, theme);
+        var simulation = executor is SimulationExecutor;
+        StartConfirmationDialog? confirmation = null;
+        bool ConfirmStart(string description)
+        {
+            confirmation = new StartConfirmationDialog(description, simulation, window.Theme) { Owner = window };
+            try { return confirmation.ShowDialog() == true; }
+            finally { confirmation = null; }
+        }
+        var view = new MainViewModel(timer, time, executor, store, simulation, ConfirmStart);
         view.Restore(await store.LoadAsync());
-        var window = new MainWindow { DataContext = view };
+        window.DataContext = view;
         MainWindow = window;
         monitor = new PowerMonitor(timer, Dispatcher);
         var pulse = new DispatcherTimer();
@@ -79,6 +102,7 @@ public partial class App : Application
         void Open()
         {
             if (closing) return;
+            if (confirmation != null) { confirmation.Activate(); return; }
             if (dialog != null) { dialog.Activate(); return; }
             window.Show();
             if (window.WindowState == WindowState.Minimized) window.WindowState = WindowState.Normal;
@@ -88,6 +112,7 @@ public partial class App : Application
         bool ConfirmExit()
         {
             dialog = new ExitDialog();
+            WindowTheme.Apply(dialog, window.Theme, SystemParameters.HighContrast);
             if (window.IsVisible) dialog.Owner = window;
             else dialog.WindowStartupLocation = WindowStartupLocation.CenterScreen;
             try { return dialog.ShowDialog() == true; }
@@ -100,11 +125,12 @@ public partial class App : Application
 
         async void RequestExit()
         {
-            if (closing || dialog != null) return;
+            if (closing || dialog != null || confirmation != null) return;
             if (!await ExitPolicy.CanExitAsync(timer, ConfirmExit)) return;
             closing = true;
             window.IsEnabled = false;
             await view.PendingSave;
+            await pendingTheme;
             window.Close();
         }
 

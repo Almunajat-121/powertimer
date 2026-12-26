@@ -12,6 +12,21 @@ public sealed class SettingsStoreTests : IDisposable
     private string FilePath => Path.Combine(folder.FullName, "settings.json");
 
     [Fact]
+    public async Task ThemePersistsWithoutChangingTimerPreferences()
+    {
+        var path = Path.Combine(folder.FullName, "theme.txt");
+        Assert.Equal(ThemeChoice.System, await ThemePreference.LoadAsync(path));
+        foreach (var theme in Enum.GetValues<ThemeChoice>())
+        {
+            await ThemePreference.SaveAsync(path, theme);
+            Assert.Equal(theme, await ThemePreference.LoadAsync(path));
+        }
+        await File.WriteAllTextAsync(path, "invalid");
+        Assert.Equal(ThemeChoice.System, await ThemePreference.LoadAsync(path));
+        Assert.False(File.Exists(FilePath));
+    }
+
+    [Fact]
     public async Task MissingSettingsReturnDefaultsWithoutWriting()
     {
         var store = new SettingsStore(FilePath);

@@ -28,24 +28,37 @@ public class WindowLayoutTests
                 var view = new MainViewModel(timer, clock, simulation);
                 var window = new MainWindow { DataContext = view };
                 Assert.NotNull(window.Icon);
+                Assert.Single(Children((FrameworkElement)window.Content).OfType<Views.PowerLogo>());
+                window.SelectTheme(ThemeChoice.Light);
+                window.ApplyContrast(false);
+                var light = window.Background;
+                window.SelectTheme(ThemeChoice.Dark);
+                window.ApplyContrast(false);
+                Assert.NotEqual(light, window.Background);
+                window.SelectTheme(ThemeChoice.System);
 
-                foreach (int width in new[] { 440, 340 })
+                foreach (int width in new[] { 400, 340 })
                 {
                     view.Hours = "24";
                     view.Minutes = "00";
-                    var content = (FrameworkElement)window.Content;
-                    content.Measure(new Size(width, 560));
-                    content.Arrange(new Rect(0, 0, width, 560));
+                    var content = Assert.IsType<DockPanel>(window.Content);
+                    var header = Assert.IsType<Border>(content.Children[0]);
+                    Assert.Equal(new Thickness(0, 0, 0, 1), header.BorderThickness);
+                    content.Measure(new Size(width, 540));
+                    content.Arrange(new Rect(0, 0, width, 540));
                     content.UpdateLayout();
                     VisualTreeHelper.SetRootDpi(content, new DpiScale(scale, scale));
                     content.UpdateLayout();
                     var actions = Assert.IsType<ListBox>(window.FindName("Actions"));
+                    var start = Assert.IsType<Button>(window.FindName("Start"));
+                    var bottom = start.TranslatePoint(new Point(0, start.ActualHeight), content).Y;
+                    Assert.InRange(540 - bottom, 19, 21);
                     var action = Assert.Single(Children(actions).OfType<TextBlock>(),
-                        t => t.Text == "Matikan komputer" && t.ActualWidth > 0);
+                        t => t.Text == "Matikan" && t.ActualWidth > 0);
                     Assert.Equal(TextWrapping.Wrap, action.TextWrapping);
                     view.StartCommand.Execute(null);
-                    content.Measure(new Size(width, 560));
-                    content.Arrange(new Rect(0, 0, width, 560));
+                    content.Measure(new Size(width, 540));
+                    content.Arrange(new Rect(0, 0, width, 540));
                     content.UpdateLayout();
                     var controls = Children(content).ToList();
                     var remaining = Assert.Single(controls.OfType<TextBlock>(),
@@ -54,10 +67,8 @@ public class WindowLayoutTests
                     var focusFrame = Assert.IsType<Border>(VisualTreeHelper.GetParent(remaining));
                     Assert.Equal(new Thickness(2), focusFrame.BorderThickness);
                     Assert.Null(focusFrame.BorderBrush);
-                    var focus = Assert.Single(focusFrame.Style.Triggers.OfType<Trigger>(),
-                        trigger => trigger.Property == UIElement.IsKeyboardFocusWithinProperty);
-                    Assert.Equal(true, focus.Value);
-                    Assert.Contains(focus.Setters.OfType<Setter>(), setter => setter.Property == Border.BorderBrushProperty);
+                    Assert.Same(window.Resources["KeyboardFocus"], remaining.FocusVisualStyle);
+                    Assert.True(remaining.Focusable);
                     var peer = new TextBlockAutomationPeer(remaining);
                     var name = peer.GetName();
                     Assert.Contains("Enter", name);
@@ -72,7 +83,7 @@ public class WindowLayoutTests
                         b => b.Name == "Cancel");
                     Assert.True(cancel.ActualHeight >= 40);
                     Assert.True(cancel.Focusable);
-                    Assert.True(cancel.TranslatePoint(new Point(0, cancel.ActualHeight), content).Y <= 560);
+                    Assert.True(cancel.TranslatePoint(new Point(0, cancel.ActualHeight), content).Y <= 540);
                     var add = Assert.IsType<Button>(window.FindName("Add5"));
                     var original = add.BorderBrush;
                     window.ApplyContrast(true);

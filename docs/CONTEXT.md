@@ -1,7 +1,15 @@
 # Konteks sesi PowerTimer
 
-**Tahap terakhir yang diterima** — T05 di main (`521e253`).
-**Tugas berikutnya** — Lengkapi pemeriksaan tampilan langsung pada skala Windows 150% dan 200% serta verifikasi audio Narrator di VM bila pengujian lengkap dilanjutkan. Pengujian terakhir difokuskan pada fungsi empat tindakan dalam simulasi.
+**Status** — Tampilan Stitch dan paket portable pribadi tersedia secara lokal. Catatan T01–T12 di bawah merupakan riwayat verifikasi.
+## Tampilan Stitch dan portable · 26 Desember 2026
+
+Revisi V3 tersedia di `artifacts/PowerTimer-Portable-v3-win-x64/PowerTimer.exe` dengan SHA-256 `56054A56F07401133E5D909F65B63EA8E873FE8D5BD022E70EA553B197B06327`. Kedua ekspor Stitch identik. Palet terang mengikuti spesifikasi warna yang disepakati. Tombol mulai berjarak 20 DIP dari bawah dan logo jendela memakai vektor. Debug dan Release masing-masing lulus 97 tes. Simulasi Debug dengan nama sesi terpisah membuktikan M08, pembatalan, tambah waktu, peringatan dan penyelesaian satu menit. Setelah V2 yang tidak memiliki timer aktif ditutup, EXE V3 lulus M07 dan M08 dengan `--simulate --test-profile`. Simulasi Matikan komputer satu menit selesai tanpa tindakan daya. Tema terang tetap tersimpan setelah aplikasi dibuka ulang. Tidak ada aksi daya nyata yang diuji.
+
+Revisi terbaru tanpa bingkai luar tersedia di `artifacts/PowerTimer-Portable-v2-win-x64/PowerTimer.exe` dengan SHA-256 `2B988351DFE6968EED256F9BCA42CE143FDECAA27930C0A04E508F920057F272`. Debug dan Release masing-masing lulus 96 tes. Salinan Debug dengan nama sesi terpisah lulus simulasi satu menit, tambah waktu, batal dan pemeriksaan visual fokus Tab. EXE baru belum dijalankan karena versi lama masih aktif saat pengujian.
+
+Debug dan Release standar masing-masing lulus 96 tes. Pemeriksaan jendela Debug pada 125% meliputi konfirmasi dan Kembali, timer dua jam, tambahan 15 menit, pembatalan, peringatan satu menit, tambahan lima menit, dan simulasi terpisah hingga selesai. Tampilan utama muat tanpa gulir setelah perbaikan.
+
+Skrip PublishPortable dengan opsi offline menghasilkan satu EXE di `artifacts\PowerTimer-Portable-win-x64` dengan SHA-256 `4C7ADE7796F2AABD01838E1A57E7E78F12F363FD61079E24F03846434BC9A52F`. Salinan identik lulus M07 dalam simulasi. Konfigurasi Release berisi WINDOWS_POWER dan PORTABLE_POWER. Pembukaan tanpa argumen dan aksi nyata belum diuji pada paket ini. Pemeriksaan Narrator serta skala Windows langsung lainnya belum diulang pada desain baru.
 
 ## Bukti dan batas verifikasi
 

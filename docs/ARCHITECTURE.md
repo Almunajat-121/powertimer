@@ -87,7 +87,7 @@ targetLocal = ToLocal(utcNow + remaining)
 |---|---|
 | Pengujian otomatis | Fake yang menyimpan jumlah panggilan di memori |
 | Debug, opsi simulasi, atau pilihan mode tidak jelas | Simulasi |
-| Release yang disiapkan untuk tindakan nyata dan pengguna memilih mode nyata secara eksplisit pada sesi itu | Adapter Windows setelah pemeriksaan kapabilitas |
+| Release khusus dengan `--real` atau paket portable khusus tanpa argumen | Adapter Windows dengan pemeriksaan kapabilitas dan konfirmasi setiap timer |
 
 Build Release saja tidak mengaktifkan tindakan nyata. Jangan simpan izin mode nyata lintas sesi. Kunci mode sejak timer dimulai sampai hasil terminal. Saat permintaan nyata gagal, laporkan kegagalan apa adanya. Jangan mengganti kegagalan dengan simulasi sukses.
 
@@ -97,7 +97,7 @@ Untuk T10, tinjau [ExitWindowsEx](https://learn.microsoft.com/en-us/windows/win3
 
 Sumber waktu memakai [QueryInterruptTime](https://learn.microsoft.com/en-us/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryinterrupttime) melalui API set Windows dan [LastWakeTime](https://learn.microsoft.com/en-us/windows/win32/api/powerbase/nf-powerbase-callntpowerinformation) dalam satuan 100 ns. PowerMonitor meneruskan suspend dan resume ke dispatcher. Jika waktu bangun tidak tersedia dan kedua event datang sesudah evaluasi, deteksi interupsi belum terjamin. Perilaku tidur fisik belum diverifikasi.
 
-Proyek adapter dibangun melalui referensi kondisional aplikasi sesuai [D09](DECISIONS.md). Adapter memeriksa kapabilitas saat pemilihan serta eksekusi. Windows dapat menolak permintaan jika hak proses tidak mencukupi. Aplikasi tidak mengaktifkan hak tersebut. Pengujian otomatis hanya memakai pelaksana simulasi atau palsu.
+Proyek adapter dibangun melalui referensi kondisional aplikasi sesuai [D09](DECISIONS.md). Adapter memeriksa kapabilitas saat pemilihan serta eksekusi. Windows dapat menolak permintaan jika hak proses tidak mencukupi. Adapter mengaktifkan sementara hak yang sudah tersedia pada token proses. Pengujian otomatis hanya memakai pelaksana simulasi atau palsu.
 
 ## Penyimpanan lokal
 

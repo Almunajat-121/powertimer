@@ -4,6 +4,14 @@ Catat perubahan yang sudah tersedia dan berdampak pada pengguna atau pengembang.
 
 ## Belum dirilis
 
+- Tema Sistem, Terang, dan Gelap dapat diganti selama timer berjalan. Ikon bilah judul dan konfirmasi menggunakan vektor. Tombol mulai tetap di bawah formulir.
+
+- Hilangkan garis terputus di tepi jendela dan batasi indikator fokus pada navigasi keyboard.
+
+- Tampilan ringkas dengan pilihan tindakan 2 × 2, hitung mundur, dan peringatan menit terakhir.
+- Dialog konfirmasi menampilkan tindakan, durasi, dan perkiraan waktu selesai sebelum timer berjalan.
+- Paket portable Windows x64 satu EXE membuka mode aksi nyata tanpa argumen. Paket simulasi tetap tersedia terpisah.
+
 ### Diperbaiki
 
 - Simbol daya memenuhi lebih banyak ruang pada ikon PowerTimer agar terbaca di desktop dan tray. Latar gelap dihilangkan.

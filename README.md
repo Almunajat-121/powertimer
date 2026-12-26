@@ -2,9 +2,11 @@
 
 PowerTimer adalah aplikasi Windows untuk mematikan komputer, memulai ulang, mengaktifkan mode tidur, atau melakukan hibernasi setelah waktu yang kamu tentukan. Antarmukanya berbahasa Indonesia dan bisa digunakan tanpa koneksi internet.
 
-> **Mode bawaan adalah simulasi.** Timer tetap menghitung mundur, tetapi komputer tetap menyala saat waktu habis. Untuk menjalankan tindakan daya, ikuti [panduan aksi nyata](#aksi-nyata).
+> **Paket portable membuka mode AKSI NYATA dengan klik dua kali.** Timer baru berjalan setelah kamu mengonfirmasi tindakan dan durasi. Build standar dan paket simulasi tidak menjalankan tindakan daya.
 
 ## Menggunakan timer
+
+Klik ikon di sebelah kiri tombol minimalkan untuk memilih tema **Sistem**, **Terang**, atau **Gelap**. PowerTimer menyimpan pilihan di `%LocalAppData%\PowerTimer\theme.txt`. Mengganti tema tidak mengubah waktu selesai.
 
 1. Pilih tindakan, misalnya **Matikan komputer**, lalu tentukan durasi.
 2. Periksa mode dan waktu selesai. Memilih durasi seperti **1 jam** hanya mengisi formulir. Tekan tombol mulai di bawahnya untuk menjalankan timer.
@@ -37,24 +39,19 @@ Ekstrak seluruh isi `artifacts\PowerTimer-Simulasi-win-x64.zip`, lalu buka `Powe
 
 ### Aksi nyata
 
-Simpan pekerjaan sebelum memulai timer. Dukungan tidur dan hibernasi bergantung pada perangkat serta konfigurasi Windows.
-
-Buat versi Release dengan dukungan tindakan daya. Perintah ini hanya membuat berkas aplikasi.
+Jalankan perintah berikut dari folder utama proyek untuk membuat satu berkas EXE Windows x64 yang sudah menyertakan runtime .NET.
 
 ```powershell
-. .\tools\UseProjectSdk.ps1
-dotnet publish .\src\PowerTimer\PowerTimer.csproj -c Release -r win-x64 --self-contained true -m:1 -p:EnableWindowsPower=true -o .\artifacts\PowerTimer-AksiNyata
+.\tools\PublishPortable.ps1
 ```
 
-Jika PowerTimer masih berjalan, pilih **Keluar** dari menu ikon di area notifikasi. Membuka aplikasi lagi saat masih berjalan hanya menampilkan jendela yang sudah ada.
+Salin `artifacts\PowerTimer-Portable-win-x64\PowerTimer.exe` ke folder pilihanmu. Jika masih ada PowerTimer yang berjalan, pilih **Keluar** dari menu ikon di area notifikasi terlebih dahulu.
 
-```powershell
-.\artifacts\PowerTimer-AksiNyata\PowerTimer.exe --real
-```
+1. Klik dua kali **PowerTimer.exe**. Pastikan label **AKSI NYATA** terlihat.
+2. Pilih tindakan dan durasi, lalu tekan **Mulai timer**.
+3. Periksa tindakan, durasi, dan perkiraan waktu selesai. Tekan **Kembali** untuk mengubah pilihan atau **Mulai timer** untuk mengonfirmasi. Hitung mundur dimulai saat kamu mengonfirmasi.
 
-Setujui konfirmasi dan pastikan label **AKSI NYATA** terlihat sebelum memulai timer. Klik dua kali pada berkas EXE tanpa argumen akan membuka mode **SIMULASI**.
-
-Untuk membuka mode aksi nyata dari desktop, buat pintasan ke EXE hasil publikasi. Di **Properties → Target**, tambahkan spasi lalu `--real` setelah tanda kutip penutup lokasi EXE. Konfirmasi tetap muncul setiap kali aplikasi dimulai lewat pintasan ini.
+Simpan pekerjaan sebelum waktu habis. Dukungan tidur dan hibernasi bergantung pada perangkat dan konfigurasi Windows. Untuk berlatih tanpa menjalankan tindakan daya, gunakan paket simulasi atau jalankan EXE portable dengan argumen `--simulate`.
 
 ## Pengembangan
 

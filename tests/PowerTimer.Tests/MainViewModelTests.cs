@@ -30,7 +30,7 @@ public class MainViewModelTests
         var clock = new Clock();
         var executor = new Fake(ExecutionStatus.Requested) { HibernateAvailable = true };
         var timer = new TimerCoordinator(clock, executor);
-        var view = new MainViewModel(timer, clock, executor, simulation: false);
+        var view = new MainViewModel(timer, clock, executor, simulation: false, confirmStart: _ => true);
         view.Restore(new Services.SettingsResult(PowerAction.Hibernate, 1));
         view.StartCommand.Execute(null);
         Assert.Equal("AKSI NYATA", view.ModeLabel);
@@ -42,6 +42,46 @@ public class MainViewModelTests
         Assert.Equal(ExecutionStatus.Unsupported, timer.Snapshot.Result?.Status);
         Assert.Equal(0, executor.Calls);
         Assert.Contains("tidak tersedia", view.Message);
+    }
+
+    [Theory]
+    [InlineData(PowerAction.Shutdown, "dimatikan")]
+    [InlineData(PowerAction.Restart, "dimulai ulang")]
+    [InlineData(PowerAction.Sleep, "Tidur")]
+    [InlineData(PowerAction.Hibernate, "Hibernasi")]
+    public void ConfirmationPrecedesCountdownAndUsesSelectedAction(PowerAction action, string phrase)
+    {
+        var clock = new Clock();
+        var executor = new Fake(ExecutionStatus.Simulated) { HibernateAvailable = true };
+        var timer = new TimerCoordinator(clock, executor);
+        bool accepted = false;
+        var view = new MainViewModel(timer, clock, executor, simulation: false, confirmStart: message =>
+        {
+            Assert.Equal(TimerState.Idle, timer.Snapshot.State);
+            Assert.Contains(phrase, message);
+            Assert.Contains("1 jam 30 menit", message);
+            Assert.Contains("besok pukul 01.14.22", message);
+            return accepted;
+        });
+        view.Restore(new Services.SettingsResult(action, 90));
+        view.StartCommand.Execute(null);
+        Assert.True(view.IsReady);
+        accepted = true;
+        view.StartCommand.Execute(null);
+        Assert.True(view.IsActive);
+        Assert.Equal(action, timer.Snapshot.Action);
+        Assert.Equal(TimeSpan.FromMinutes(90), timer.Snapshot.Remaining);
+        Assert.Equal(0, executor.Calls);
+    }
+
+    [Fact]
+    public void MissingConfirmationBlocksRealMode()
+    {
+        var clock = new Clock();
+        var executor = new Fake(ExecutionStatus.Simulated);
+        var view = new MainViewModel(new TimerCoordinator(clock, executor), clock, executor, simulation: false);
+        view.StartCommand.Execute(null);
+        Assert.True(view.IsReady);
     }
 
     [Theory]
